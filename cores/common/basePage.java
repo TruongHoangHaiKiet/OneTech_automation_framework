@@ -35,7 +35,12 @@ public class basePage {
 	// Note: 
 	// 1 - Tham số đầu tiên bắt buộc của 1 hàm tương tác với Web Browser là "WebDriver driver"
 	
-	
+	// Chính bản thân hàm này có thể khởi tạo 1 đối tượng của class BasePage lên
+	// Sau đó trả về đối tượng này ở 1 class khác
+	// Static trong hàm: thuộc phạm vi của class (không cần thông qua 1 object/ instance vẫn gọi ra dùng được), không thuộc phạm vi của Object
+	public static basePage getBasePageInstance(){
+		return new basePage();
+	}
 	
 	public void openPageUrl(WebDriver driver, String pageUrl) {
 		driver.get(pageUrl);

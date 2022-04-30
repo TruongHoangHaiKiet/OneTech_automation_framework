@@ -2,7 +2,9 @@
 <suite parallel="false" name="Tech Panda">
   <test name="Run on Firefox browser">
     <classes>
-      <class name="com.techpanda.account.Level_01_Dont_Repeat_Yourself"/>
+      <class name="com.techpanda.account.Level_02_Apply_BasePage_Part_I"/>
+      <class name="com.techpanda.account.Level_02_Apply_BasePage_Part_II"/>
+      <class name="com.techpanda.account.Level_02_Apply_BasePage_Part_III"/>
     </classes>
   </test> 
 </suite> 
