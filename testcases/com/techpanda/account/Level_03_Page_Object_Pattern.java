@@ -2,19 +2,13 @@ package com.techpanda.account;
 
 import org.testng.annotations.Test;
 import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeMethod;
-
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
-
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
-
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.annotations.AfterClass;
-import common.basePage;
 import pageObjects.user.HomePageObjects;
 import pageObjects.user.LoginPageObjects;
 import pageObjects.user.MyDashboardPageObjects;
