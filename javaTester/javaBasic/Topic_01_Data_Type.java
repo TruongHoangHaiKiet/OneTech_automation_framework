@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class Topic_01_Data_Type {
 	static int studentNumber;
 	static boolean status;
-	static final String BROWSER_NAME = "Chrome"; // không cho phép overwrite variable/ class/... - Constant
+	static final String BROWSER_NAME = "Chrome"; // không cho phép override variable/ class/... - Constant
 	String studentName = "Automation FC";
 	boolean studentStatus;
 	
