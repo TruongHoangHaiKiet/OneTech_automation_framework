@@ -118,8 +118,8 @@ public class Level_03_Page_Object_Pattern { // Dùng kế thừa sẽ không c�
 		loginPage.clickToLoginButton();	
 		
 		myDashboardPage = new MyDashboardPageObjects(driver);
-		assertTrue(myDashboardPage.getInfoContactText().contains("Automation FC"));
-		assertTrue(myDashboardPage.getInfoContactText().contains("automationfc.vn@gmail.com"));
+		assertTrue(myDashboardPage.getInfoContactText("Automation FC"));
+		assertTrue(myDashboardPage.getInfoContactText("automationfc.vn@gmail.com"));
 	}
 
 	@AfterClass

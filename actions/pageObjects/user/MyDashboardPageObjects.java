@@ -12,9 +12,10 @@ public class MyDashboardPageObjects extends basePage {
 		this.driver = driver;
 	}
 
-	public String getInfoContactText() {
+	public boolean getInfoContactText(String exptectedInfoContact) {
 		waitForElementVisible(driver, MyDashboardPageUI.CONTACT_INFO_TEXT);
-		return getElementText(driver, MyDashboardPageUI.CONTACT_INFO_TEXT);
+		String actualInfoContact = getElementText(driver, MyDashboardPageUI.CONTACT_INFO_TEXT);
+		return actualInfoContact.contains(exptectedInfoContact);
 	}
 
 }
