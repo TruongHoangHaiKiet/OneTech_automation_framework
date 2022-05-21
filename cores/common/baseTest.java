@@ -7,23 +7,33 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+
+
 public class baseTest {
 	WebDriver driver;
 	String projectPath = System.getProperty("user.dir");
 	
 	public WebDriver getBrowserDriver(String browserName) {
-		switch (browserName) {
-		case "firefox":
-			System.setProperty("webdriver.gecko.driver", projectPath + "\\browserDrivers\\geckodriver.exe");
-			driver = new FirefoxDriver();
+		BrowserList browserList = BrowserList.valueOf(browserName.toUpperCase());
+		
+		switch (browserList) {
+		case FIREFOX:
+			driver = WebDriverManager.firefoxdriver().create();
 			break;
-		case "chrome":
-			System.setProperty("webdriver.chrome.driver", projectPath + "\\browserDrivers\\chromedriver.exe");
-			driver = new ChromeDriver();
+		case CHROME:
+			// Lastest browser driver version - create() auto download and initiate driver of browser
+			driver = WebDriverManager.chromedriver().create();
+			
+			// Specific Browser driver version = browser version
+//			WebDriverManager.chromedriver().driverVersion("101.0.4951.67").setup();
+			
+			// Base on: Browser version
+//			WebDriverManager.chromedriver().browserVersion("101.0.4951.67").setup();
 			break;
-		case "edge":
-			System.setProperty("webdriver.edge.driver", projectPath + "\\browserDrivers\\msedgedriver.exe");
-			driver = new EdgeDriver();
+		case EDGE:
+			driver = WebDriverManager.edgedriver().create();
 			break;
 		default:
 			throw new RuntimeException("Browser is not found");
