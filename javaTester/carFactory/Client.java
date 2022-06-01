@@ -11,13 +11,11 @@ public class Client {
 		car = CarFactory.getCarType(CarType.HUYNDAI);
 		car.viewCar();
 		car.driveCar();
-		car.getCarName();
 		System.out.println(car.getCarName());
 		
 		car = CarFactory.getCarType(CarType.TOYOTA);
 		car.viewCar();
 		car.driveCar();
-		car.getCarName();
 		System.out.println(car.getCarName());
 		
 	}
