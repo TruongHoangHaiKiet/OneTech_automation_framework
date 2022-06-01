@@ -16,6 +16,7 @@ public class MyDashboardPageObjects extends basePageFactory {
 		PageFactory.initElements(driver, this);
 	}
 	
+	// Khi WebElement được gọi thì nó sẽ tự đi tìm element (tương tự như findElement/ findElements)
 	@FindBy(xpath = "//h3[text()='Contact Information']/parent::div/following-sibling::div[@class='box-content']") WebElement contactInfoText;
 
 	public boolean getInfoContactText(String exptectedInfoContact) {

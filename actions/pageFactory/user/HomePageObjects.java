@@ -27,7 +27,7 @@ public class HomePageObjects extends basePageFactory {
 	@FindBy(how = How.XPATH, using = "//div[@class='footer']//a[@title='My Account']") List<WebElement> myAccountLinks;
 	
 	
-	//public static final String MY_ACCOUNT_LINK = "//div[@class='footer']//a[@title='My Account']";
+	// Khi WebElement được gọi thì nó sẽ tự đi tìm element (tương tự như findElement/ findElements)
 	
 	public void clickToMyAccountLink() {
 		waitForElementClickable(driver, myAccountLink);
