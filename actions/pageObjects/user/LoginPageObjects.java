@@ -23,10 +23,10 @@ public class LoginPageObjects extends basePage {
 		sendkeyToElement(driver, LoginPageUI.PASSWORD_TEXTBOX, password);	
 	}
 
-	public void clickToLoginButton() {
+	public MyDashboardPageObjects clickToLoginButton() {
 		waitForElementClickable(driver, LoginPageUI.LOGIN_BTN);
 		clickToElement(driver, LoginPageUI.LOGIN_BTN);
-		
+		return PageGeneratorManager.getMyDashboardPage(driver);
 	}
 
 	public String getEmailEmptyErrorMessage() {

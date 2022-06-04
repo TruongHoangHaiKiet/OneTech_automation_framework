@@ -1,5 +1,6 @@
 package common;
 
+import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
 import org.openqa.selenium.WebDriver;
@@ -15,7 +16,7 @@ public class baseTest {
 	WebDriver driver;
 	String projectPath = System.getProperty("user.dir");
 	
-	public WebDriver getBrowserDriver(String browserName) {
+	protected WebDriver getBrowserDriver(String browserName) {
 		BrowserList browserList = BrowserList.valueOf(browserName.toUpperCase());
 		
 		switch (browserList) {
@@ -44,5 +45,10 @@ public class baseTest {
 		driver.manage().window().maximize();
 		driver.get("http://live.techpanda.org/");
 		return driver;
+	}
+	
+	protected int getRandomNumber() {
+		Random rand = new Random();
+		return rand.nextInt(999999);
 	}
 }
