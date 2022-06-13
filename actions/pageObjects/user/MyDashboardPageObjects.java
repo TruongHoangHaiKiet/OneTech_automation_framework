@@ -18,17 +18,11 @@ public class MyDashboardPageObjects extends basePage {
 		return actualInfoContact.contains(exptectedInfoContact);
 	}
 
-	public AccountInformationPageObjects clickToAccountInformationLink() {
-		waitForElementClickable(driver, MyDashboardPageUI.ACCOUNT_INFORMATION_LINK);
-		clickToElement(driver, MyDashboardPageUI.ACCOUNT_INFORMATION_LINK);
-		return PageGeneratorManager.getAccountInformationPage(driver);
-	}
 
 	public boolean isAccountInformationDisplay(String expectedUpdatedInfo) {
 		waitForElementVisible(driver, MyDashboardPageUI.UPDATED_ACCOUNT_INFORMATION_MESS);
 		String actualUpdatedInfo = getElementText(driver, MyDashboardPageUI.UPDATED_ACCOUNT_INFORMATION_MESS);
 		return actualUpdatedInfo.contains(expectedUpdatedInfo);
 	}
-
 
 }

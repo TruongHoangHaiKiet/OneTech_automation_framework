@@ -19,4 +19,16 @@ public class PageGeneratorManager {
 	public static AccountInformationPageObjects getAccountInformationPage (WebDriver driver) {
 		return new AccountInformationPageObjects(driver);
 	}
+	
+	public static MyApplicationPageObjects getMyApplicationPage (WebDriver driver) {
+		return new MyApplicationPageObjects(driver);
+	}
+	
+	public static MyOrderPageObjects getMyOrderPage (WebDriver driver) {
+		return new MyOrderPageObjects(driver);
+	}
+	
+	public static MyProductReviewPageObjects getMyProductReviewPage (WebDriver driver) {
+		return new MyProductReviewPageObjects(driver);
+	}
 }

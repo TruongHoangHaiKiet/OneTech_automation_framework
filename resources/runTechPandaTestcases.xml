@@ -11,7 +11,7 @@
   <test name="Run on CHROME browser">
   	<parameter name="browser" value="chrome"/>
     <classes>
-      <class name="com.techpanda.account.Level_06_Page_Generator_III"/>
+      <class name="com.techpanda.account.Level_07_Switch_Page"/>
     </classes>
   </test> 
   

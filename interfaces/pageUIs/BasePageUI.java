@@ -1,0 +1,11 @@
+package pageUIs;
+
+public class BasePageUI {
+	//Dùng chung cho tất cả các page khác
+	// Mỗi page chỉ có 1 locator đại diện
+	public static final String MY_ORDER_LINK = "//a[text()='My Orders']";
+	public static final String MY_APPLICATIONS_LINK = "//a[text()='My Applications']";
+	public static final String ACCOUNT_INFORMATION_LINK = "//a[text()='Account Information']";
+	public static final String MY_PRODUCT_REVIEW_LINK = "//a[text()='My Product Reviews']";
+	public static final String MY_DASHBOARD_LINK = "//a[text()='Account Dashboard']";
+}

@@ -14,6 +14,14 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import pageObjects.user.AccountInformationPageObjects;
+import pageObjects.user.MyApplicationPageObjects;
+import pageObjects.user.MyDashboardPageObjects;
+import pageObjects.user.MyOrderPageObjects;
+import pageObjects.user.MyProductReviewPageObjects;
+import pageObjects.user.PageGeneratorManager;
+import pageUIs.BasePageUI;
+
 public class basePage {
 	/* Web Browser */
 	// 1 -  Access Modifier: public/ default/ private...
@@ -354,7 +362,6 @@ public class basePage {
 		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.elementToBeClickable(getByXpath(locator)));
 	}
 
-	
 	public void sleepInSecond(long timeInSecond ) {
 		try {
 			Thread.sleep(timeInSecond * 1000);
@@ -362,4 +369,39 @@ public class basePage {
 			e.printStackTrace();
 		}
 	}
+	
+	
+	// Mỗi page chỉ có 1 hàm mở page đại diện
+	public MyOrderPageObjects openMyOrderPage(WebDriver driver) {
+		waitForElementClickable(driver, BasePageUI.MY_ORDER_LINK);
+		clickToElement(driver,  BasePageUI.MY_ORDER_LINK);
+		return PageGeneratorManager.getMyOrderPage(driver);
+	}
+
+	public MyApplicationPageObjects openMyApplicationPage(WebDriver driver) {
+		waitForElementClickable(driver, BasePageUI.MY_APPLICATIONS_LINK);
+		clickToElement(driver, BasePageUI.MY_APPLICATIONS_LINK);
+		return PageGeneratorManager.getMyApplicationPage(driver);
+	}
+
+	public MyProductReviewPageObjects openMyProductReviewPage(WebDriver driver) {
+		waitForElementClickable(driver, BasePageUI.MY_PRODUCT_REVIEW_LINK);
+		clickToElement(driver, BasePageUI.MY_PRODUCT_REVIEW_LINK);
+		return PageGeneratorManager.getMyProductReviewPage(driver);
+	}
+
+	public AccountInformationPageObjects openAccountInformationPage(WebDriver driver) {
+		waitForElementClickable(driver, BasePageUI.ACCOUNT_INFORMATION_LINK);
+		clickToElement(driver, BasePageUI.ACCOUNT_INFORMATION_LINK);
+		return PageGeneratorManager.getAccountInformationPage(driver);
+	}
+	
+	public MyDashboardPageObjects openOpenMyDashboardPage(WebDriver driver) {
+		waitForElementClickable(driver, BasePageUI.MY_DASHBOARD_LINK);
+		clickToElement(driver, BasePageUI.MY_DASHBOARD_LINK);
+		return PageGeneratorManager.getMyDashboardPage(driver);
+	}
+	
 }
+
+

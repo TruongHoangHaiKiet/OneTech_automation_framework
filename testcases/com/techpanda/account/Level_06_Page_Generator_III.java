@@ -112,7 +112,7 @@ public class Level_06_Page_Generator_III extends baseTest { // Dùng kế thừa
 	
 	@Test
 	public void TC_07_UpdateAccountInformation() {
-		accountInformationPage = myDashboardPage.clickToAccountInformationLink();
+		accountInformationPage = myDashboardPage.openAccountInformationPage(driver);
 		
 		accountInformationPage.updateFirstNameTextbox("Auto");
 		accountInformationPage.updateLasttNameTextbox("Testing");
