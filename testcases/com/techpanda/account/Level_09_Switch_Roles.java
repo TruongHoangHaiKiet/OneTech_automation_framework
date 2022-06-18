@@ -71,8 +71,8 @@ public class Level_09_Switch_Roles extends baseTest { // Dùng kế thừa sẽ 
 		
 		adminLoginPage.enterToUserNameTextbox("user01");
 		adminLoginPage.enterToPasswordTextbox("guru99com");
-		
 		adminManageCustomerPage = adminLoginPage.clickOnLoginButton();
+		
 		adminManageCustomerPage.closeIncomingMessagePopup();
 		adminLoginPage = adminManageCustomerPage.clickOnAdminLogOutLink(driver);
 		

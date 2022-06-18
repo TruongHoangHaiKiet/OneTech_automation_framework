@@ -2,7 +2,7 @@
 <suite parallel="false" name="Tech Panda">
 	
 	<parameter name="userUrl" value="https://live.techpanda.org/"/>
-	<parameter name="adminUrl" value="https://live.techpanda.org/backendlogin"/>
+	<parameter name="adminUrl" value="https://live.techpanda.org/backendlogin/"/>
 	
  <!--  <test name="Run on FIREFOX browser">
   	<parameter name="browser" value="firefox"/>
@@ -10,11 +10,11 @@
       <class name="com.techpanda.account.Level_04_Multiple_Browsers"/>
     </classes>
   </test>  -->
-  
-  <test name="Run on FIREFOX browser">
-  	<parameter name="browser" value="firefox"/>
+  	
+  <test name="Run on CHROME browser">
+  	<parameter name="browser" value="chrome"/>
     <classes>
-      <class name="com.techpanda.account.Level_08_Page_Navigation"/>
+      <class name="com.techpanda.account.Level_09_Switch_Roles"/>
     </classes>
   </test> 
   
