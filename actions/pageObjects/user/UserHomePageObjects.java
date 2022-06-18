@@ -3,9 +3,10 @@ package pageObjects.user;
 import org.openqa.selenium.WebDriver;
 
 import common.basePage;
-import pageUIs.HomePageUI;
+import pageObjects.Navigation.PageGeneratorManager;
+import pageUIs.user.HomePageUI;
 
-public class HomePageObjects extends basePage {
+public class UserHomePageObjects extends basePage {
 	// Hàm để tương tác với các element trên UI
 	// Mỗi page Objects sẽ tương ứng với 1 page UI
 	
@@ -21,14 +22,14 @@ public class HomePageObjects extends basePage {
 	WebDriver driver;
 	// Truy cập đến biến global trong case trùng tên với biến local dùng keyword this
 	// Hàm khởi tạo (Constructor) để map driver
-	public HomePageObjects(WebDriver driver) {
+	public UserHomePageObjects(WebDriver driver) {
 		this.driver = driver;
 	}
 	
-	public LoginPageObjects clickToMyAccountLink() {
+	public UserLoginPageObjects clickToMyAccountLink() {
 		waitForElementClickable(driver, HomePageUI.MY_ACCOUNT_LINK);
 		clickToElement(driver, HomePageUI.MY_ACCOUNT_LINK);
-		return PageGeneratorManager.getLoginPage(driver);
+		return PageGeneratorManager.getUserLoginPage(driver);
 	}
 		
 	

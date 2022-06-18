@@ -1,4 +1,4 @@
-package pageUIs;
+package pageUIs.user;
 
 public class AccountInformationPageUI {
 	public static final String FIRSTNAME_TEXTBOX = "//input[@id='firstname']";

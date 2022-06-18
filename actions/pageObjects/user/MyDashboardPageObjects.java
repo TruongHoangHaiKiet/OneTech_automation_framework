@@ -1,14 +1,14 @@
 package pageObjects.user;
 
 import org.openqa.selenium.WebDriver;
+import pageObjects.Navigation.SideBarMyAccountPageObjects;
+import pageUIs.user.MyDashboardPageUI;
 
-import common.basePage;
-import pageUIs.MyDashboardPageUI;
-
-public class MyDashboardPageObjects extends basePage {
+public class MyDashboardPageObjects extends SideBarMyAccountPageObjects {
 	WebDriver driver;
 	
 	public MyDashboardPageObjects(WebDriver driver) {
+		super(driver);
 		this.driver = driver;
 	}
 

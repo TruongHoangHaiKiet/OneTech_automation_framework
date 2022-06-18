@@ -14,13 +14,12 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import pageObjects.user.AccountInformationPageObjects;
-import pageObjects.user.MyApplicationPageObjects;
-import pageObjects.user.MyDashboardPageObjects;
-import pageObjects.user.MyOrderPageObjects;
-import pageObjects.user.MyProductReviewPageObjects;
-import pageObjects.user.PageGeneratorManager;
-import pageUIs.BasePageUI;
+import pageObjects.Navigation.FooterContainerPageObjects;
+import pageObjects.Navigation.PageGeneratorManager;
+import pageObjects.admin.AdminLoginPageObjects;
+import pageObjects.user.UserHomePageObjects;
+import pageUIs.admin.AdminBasePageUI;
+import pageUIs.user.UserBasePageUI;
 
 public class basePage {
 	/* Web Browser */
@@ -370,38 +369,33 @@ public class basePage {
 		}
 	}
 	
-	
-	// Mỗi page chỉ có 1 hàm mở page đại diện
-	public MyOrderPageObjects openMyOrderPage(WebDriver driver) {
-		waitForElementClickable(driver, BasePageUI.MY_ORDER_LINK);
-		clickToElement(driver,  BasePageUI.MY_ORDER_LINK);
-		return PageGeneratorManager.getMyOrderPage(driver);
-	}
-
-	public MyApplicationPageObjects openMyApplicationPage(WebDriver driver) {
-		waitForElementClickable(driver, BasePageUI.MY_APPLICATIONS_LINK);
-		clickToElement(driver, BasePageUI.MY_APPLICATIONS_LINK);
-		return PageGeneratorManager.getMyApplicationPage(driver);
-	}
-
-	public MyProductReviewPageObjects openMyProductReviewPage(WebDriver driver) {
-		waitForElementClickable(driver, BasePageUI.MY_PRODUCT_REVIEW_LINK);
-		clickToElement(driver, BasePageUI.MY_PRODUCT_REVIEW_LINK);
-		return PageGeneratorManager.getMyProductReviewPage(driver);
-	}
-
-	public AccountInformationPageObjects openAccountInformationPage(WebDriver driver) {
-		waitForElementClickable(driver, BasePageUI.ACCOUNT_INFORMATION_LINK);
-		clickToElement(driver, BasePageUI.ACCOUNT_INFORMATION_LINK);
-		return PageGeneratorManager.getAccountInformationPage(driver);
+	public FooterContainerPageObjects getFooterContainerPage(WebDriver driver) {
+		return new FooterContainerPageObjects(driver);
 	}
 	
-	public MyDashboardPageObjects openOpenMyDashboardPage(WebDriver driver) {
-		waitForElementClickable(driver, BasePageUI.MY_DASHBOARD_LINK);
-		clickToElement(driver, BasePageUI.MY_DASHBOARD_LINK);
-		return PageGeneratorManager.getMyDashboardPage(driver);
+	public AdminLoginPageObjects clickOnAdminLogOutLink(WebDriver driver) {
+		waitForElementVisible(driver, AdminBasePageUI.LOGOUT_lINK);
+		clickToElement(driver, AdminBasePageUI.LOGOUT_lINK);
+		return PageGeneratorManager.getAdminLoginPage(driver);
 	}
 	
+	public UserHomePageObjects clickOnUserLogOutLink(WebDriver driver) {
+		waitForElementClickable(driver, UserBasePageUI.HEADER_ACCOUNT_TEXT);
+		clickToElement(driver, UserBasePageUI.HEADER_ACCOUNT_TEXT);
+		waitForElementClickable(driver, UserBasePageUI.HEADER_LOGOUT_LINK);
+		clickToElement(driver, UserBasePageUI.HEADER_LOGOUT_LINK);
+		return PageGeneratorManager.getUserHomePage(driver);
+	}
+	
+	public AdminLoginPageObjects openAdminLoginPage(WebDriver driver, String adminUrl) {
+		openPageUrl(driver, adminUrl);
+		return PageGeneratorManager.getAdminLoginPage(driver);
+	}
+	
+	public UserHomePageObjects openUserHomePage(WebDriver driver, String userUrl) {
+		openPageUrl(driver, userUrl);
+		return PageGeneratorManager.getUserHomePage(driver);
+	}
 }
 
 

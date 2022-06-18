@@ -12,17 +12,17 @@ import static org.testng.Assert.assertTrue;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterClass;
 
+import pageObjects.Navigation.PageGeneratorManager;
 import pageObjects.user.AccountInformationPageObjects;
-import pageObjects.user.HomePageObjects;
-import pageObjects.user.LoginPageObjects;
+import pageObjects.user.UserHomePageObjects;
+import pageObjects.user.UserLoginPageObjects;
 import pageObjects.user.MyDashboardPageObjects;
-import pageObjects.user.PageGeneratorManager;
 
 public class Level_06_Page_Generator_III extends baseTest { // Dùng kế thừa sẽ không cần thông qua object/ instance để call data nữa
 	// Khai báo = Declare
 	WebDriver driver;
-	HomePageObjects homePage;
-	LoginPageObjects loginPage;
+	UserHomePageObjects homePage;
+	UserLoginPageObjects loginPage;
 	MyDashboardPageObjects myDashboardPage;
 	AccountInformationPageObjects accountInformationPage;
 	
@@ -37,7 +37,7 @@ public class Level_06_Page_Generator_III extends baseTest { // Dùng kế thừa
 		emailAddress = "afc" + getRandomNumber() + "@mail.vn";
 		
 		// Khởi tạo HomePageObject để dùng
-		homePage = PageGeneratorManager.getHomePage(driver);
+		homePage = PageGeneratorManager.getUserHomePage(driver);
 	  }
 
 	@Test
@@ -112,7 +112,7 @@ public class Level_06_Page_Generator_III extends baseTest { // Dùng kế thừa
 	
 	@Test
 	public void TC_07_UpdateAccountInformation() {
-		accountInformationPage = myDashboardPage.openAccountInformationPage(driver);
+		accountInformationPage = myDashboardPage.openAccountInformationPage();
 		
 		accountInformationPage.updateFirstNameTextbox("Auto");
 		accountInformationPage.updateLasttNameTextbox("Testing");

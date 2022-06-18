@@ -10,20 +10,20 @@ import static org.testng.Assert.assertTrue;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterClass;
 
+import pageObjects.Navigation.PageGeneratorManager;
 import pageObjects.user.AccountInformationPageObjects;
-import pageObjects.user.HomePageObjects;
-import pageObjects.user.LoginPageObjects;
+import pageObjects.user.UserHomePageObjects;
+import pageObjects.user.UserLoginPageObjects;
 import pageObjects.user.MyApplicationPageObjects;
 import pageObjects.user.MyDashboardPageObjects;
 import pageObjects.user.MyOrderPageObjects;
 import pageObjects.user.MyProductReviewPageObjects;
-import pageObjects.user.PageGeneratorManager;
 
 public class Level_07_Switch_Page extends baseTest { // Dùng kế thừa sẽ không cần thông qua object/ instance để call data nữa
 	// Khai báo = Declare
 	WebDriver driver;
-	HomePageObjects homePage;
-	LoginPageObjects loginPage;
+	UserHomePageObjects homePage;
+	UserLoginPageObjects loginPage;
 	MyDashboardPageObjects myDashboardPage;
 	AccountInformationPageObjects accountInformationPage;
 	MyOrderPageObjects myOrderPage;
@@ -41,7 +41,7 @@ public class Level_07_Switch_Page extends baseTest { // Dùng kế thừa sẽ k
 		emailAddress = "afc" + getRandomNumber() + "@mail.vn";
 		
 		// Khởi tạo HomePageObject để dùng
-		homePage = PageGeneratorManager.getHomePage(driver);
+		homePage = PageGeneratorManager.getUserHomePage(driver);
 	  }
 
 	@Test
@@ -59,22 +59,22 @@ public class Level_07_Switch_Page extends baseTest { // Dùng kế thừa sẽ k
 	@Test
 	public void TC_02_Switch_Page() {
 		// My Dashboard > My Order
-		myOrderPage = myDashboardPage.openMyOrderPage(driver);
+		myOrderPage = myDashboardPage.openMyOrderPage();
 		
 		// My Order > My Application
-		myApplicationPage = myOrderPage.openMyApplicationPage(driver);
+		myApplicationPage = myOrderPage.openMyApplicationPage();
 		
 		// My Application > My Product Review
-		myProductReview = myApplicationPage.openMyProductReviewPage(driver);
+		myProductReview = myApplicationPage.openMyProductReviewPage();
 		
 		// My Product Review > My Order
-		myOrderPage = myProductReview.openMyOrderPage(driver);
+		myOrderPage = myProductReview.openMyOrderPage();
 		
 		// My Order > My Product Review
-		myProductReview = myOrderPage.openMyProductReviewPage(driver);
+		myProductReview = myOrderPage.openMyProductReviewPage();
 		
 		// My Product Review > My Application
-		myApplicationPage = myProductReview.openMyApplicationPage(driver);
+		myApplicationPage = myProductReview.openMyApplicationPage();
 	}
 	
 	

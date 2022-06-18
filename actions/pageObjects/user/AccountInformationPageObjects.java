@@ -2,13 +2,15 @@ package pageObjects.user;
 
 import org.openqa.selenium.WebDriver;
 
-import common.basePage;
-import pageUIs.AccountInformationPageUI;
+import pageObjects.Navigation.PageGeneratorManager;
+import pageObjects.Navigation.SideBarMyAccountPageObjects;
+import pageUIs.user.AccountInformationPageUI;
 
-public class AccountInformationPageObjects extends basePage {
+public class AccountInformationPageObjects extends SideBarMyAccountPageObjects {
 	WebDriver driver;
 	
 	public AccountInformationPageObjects(WebDriver driver) {
+		super(driver);
 		this.driver = driver;
 	}
 

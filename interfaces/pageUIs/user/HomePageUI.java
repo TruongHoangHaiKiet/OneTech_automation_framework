@@ -1,4 +1,4 @@
-package pageUIs;
+package pageUIs.user;
 
 public class HomePageUI {
 	// Defind các locator (UI) của element thuộc page đó

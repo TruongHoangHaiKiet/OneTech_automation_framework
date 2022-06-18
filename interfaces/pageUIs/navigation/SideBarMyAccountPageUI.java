@@ -1,6 +1,6 @@
-package pageUIs;
+package pageUIs.navigation;
 
-public class BasePageUI {
+public class SideBarMyAccountPageUI {
 	//Dùng chung cho tất cả các page khác
 	// Mỗi page chỉ có 1 locator đại diện
 	public static final String MY_ORDER_LINK = "//a[text()='My Orders']";

@@ -3,12 +3,13 @@ package pageObjects.user;
 import org.openqa.selenium.WebDriver;
 
 import common.basePage;
-import pageUIs.LoginPageUI;
+import pageObjects.Navigation.PageGeneratorManager;
+import pageUIs.user.LoginPageUI;
 
-public class LoginPageObjects extends basePage {
+public class UserLoginPageObjects extends basePage {
 	WebDriver driver;
 	
-	public LoginPageObjects(WebDriver driver) {
+	public UserLoginPageObjects(WebDriver driver) {
 		this.driver = driver;
 	}
 	

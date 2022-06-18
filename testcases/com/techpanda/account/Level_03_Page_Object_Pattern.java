@@ -9,15 +9,15 @@ import java.util.concurrent.TimeUnit;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.annotations.AfterClass;
-import pageObjects.user.HomePageObjects;
-import pageObjects.user.LoginPageObjects;
+import pageObjects.user.UserHomePageObjects;
+import pageObjects.user.UserLoginPageObjects;
 import pageObjects.user.MyDashboardPageObjects;
 
 public class Level_03_Page_Object_Pattern { // Dùng kế thừa sẽ không cần thông qua object/ instance để call data nữa
 	// Khai báo = Declare
 	WebDriver driver;
-	HomePageObjects homePage;
-	LoginPageObjects loginPage;
+	UserHomePageObjects homePage;
+	UserLoginPageObjects loginPage;
 	MyDashboardPageObjects myDashboardPage;
 	
 	// Khai báo + Khởi tạo = Declare + Initial
@@ -45,7 +45,7 @@ public class Level_03_Page_Object_Pattern { // Dùng kế thừa sẽ không c�
 		emailAddress = "afc" + randomNumber() + "@mail.vn";
 		
 		// Khởi tạo HomePageObject để dùng
-		homePage = new HomePageObjects(driver);
+		homePage = new UserHomePageObjects(driver);
 	  }
 
 	@Test
@@ -54,7 +54,7 @@ public class Level_03_Page_Object_Pattern { // Dùng kế thừa sẽ không c�
 		homePage.clickToMyAccountLink();
 		
 		// Khởi tạo LoginPageObject để dùng
-		loginPage = new LoginPageObjects(driver);
+		loginPage = new UserLoginPageObjects(driver);
 		
 		loginPage.inputToEmailTextbox("");
 		loginPage.inputToPasswordTextbox("");

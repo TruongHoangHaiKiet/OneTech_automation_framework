@@ -12,15 +12,15 @@ import static org.testng.Assert.assertTrue;
 import java.util.Random;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterClass;
-import pageObjects.user.HomePageObjects;
-import pageObjects.user.LoginPageObjects;
+import pageObjects.user.UserHomePageObjects;
+import pageObjects.user.UserLoginPageObjects;
 import pageObjects.user.MyDashboardPageObjects;
 
 public class Level_06_Page_Generator_I extends baseTest { // Dùng kế thừa sẽ không cần thông qua object/ instance để call data nữa
 	// Khai báo = Declare
 	WebDriver driver;
-	HomePageObjects homePage;
-	LoginPageObjects loginPage;
+	UserHomePageObjects homePage;
+	UserLoginPageObjects loginPage;
 	MyDashboardPageObjects myDashboardPage;
 	
 	// Khai báo + Khởi tạo = Declare + Initial
@@ -34,7 +34,7 @@ public class Level_06_Page_Generator_I extends baseTest { // Dùng kế thừa s
 		emailAddress = "afc" + randomNumber() + "@mail.vn";
 		
 		// Khởi tạo HomePageObject để dùng
-		homePage = new HomePageObjects(driver);
+		homePage = new UserHomePageObjects(driver);
 	  }
 
 	@Test
@@ -43,7 +43,7 @@ public class Level_06_Page_Generator_I extends baseTest { // Dùng kế thừa s
 		homePage.clickToMyAccountLink();
 		
 		// Khởi tạo LoginPageObject để dùng
-		loginPage = new LoginPageObjects(driver);
+		loginPage = new UserLoginPageObjects(driver);
 		
 		loginPage.inputToEmailTextbox("");
 		loginPage.inputToPasswordTextbox("");
