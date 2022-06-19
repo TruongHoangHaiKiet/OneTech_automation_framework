@@ -80,8 +80,6 @@ public class Level_09_Switch_Roles extends baseTest { // Dùng kế thừa sẽ 
 		userHomePage = adminLoginPage.openUserHomePage(driver, userUrl);
 	}
 	
-	
-	
 
 	@AfterClass
 	public void afterClass() {
