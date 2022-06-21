@@ -158,21 +158,51 @@ public class basePage {
 	// 4 - Verify true/ false
 	// Các hàm trả về kiểu boolean luôn có tiền tố là is (isDisplayed/ isEnabled/ isSelected/ isMultiple/...)
 	private long longTimeOut = 30;
+
+	public String castRestParameter(String locator, String... values) {
+		locator = String.format(locator, (Object[]) values);
+		return locator;
+	}
 	
-	public By getByXpath(String locator) {
-		return By.xpath(locator);
+	// Locator này nhận tham số đầu vào là id/ class/ name/ xpath/ css
+	// Quy ước convention của by locator là: id=/ class=/ name=/ xpath=/ css=
+	// Hàm này chỉ sử dụng cho class này thôi nên có thể để access modifier là private
+	private By getByLocator(String locator) {
+		By by = null;
+		if (locator.startsWith("id=") || locator.startsWith("ID=") || locator.startsWith("Id=")) {
+			by = By.id(locator.substring(3));
+		}
+		else if (locator.startsWith("class=") || locator.startsWith("CLASS=") || locator.startsWith("Class=")) {
+			by = By.className(locator.substring(6));
+		}
+		else if (locator.startsWith("name=") || locator.startsWith("NAME=") || locator.startsWith("Name=")) {
+			by = By.name(locator.substring(5));
+		}
+		else if (locator.startsWith("css=") || locator.startsWith("CSS=") || locator.startsWith("Css=")) {
+			by = By.cssSelector(locator.substring(4));
+		}
+		else if (locator.startsWith("xpath=") || locator.startsWith("XPATH=") || locator.startsWith("XPath=") || locator.startsWith("Xpath=")) {
+			by = By.xpath(locator.substring(6));
+		}else {
+			throw new RuntimeException("Locator is not valid !");
+		}
+		return by;
 	}
 	
 	public WebElement getWebElement(WebDriver driver, String locator) {
-		return driver.findElement(getByXpath(locator));
+		return driver.findElement(getByLocator(locator));
 	}
 	
 	public List<WebElement> getListWebElement(WebDriver driver, String locator) {
-		return driver.findElements(getByXpath(locator));
+		return driver.findElements(getByLocator(locator));
 	}
 	
 	public void clickToElement(WebDriver driver, String locator) {
 		getWebElement(driver, locator).click();
+	}
+	
+	public void clickToElement(WebDriver driver, String locator, String... values) {
+		getWebElement(driver, castRestParameter(locator, values)).click();
 	}
 	
 	public void sendkeyToElement(WebDriver driver, String locator, String valueToInput) {
@@ -181,12 +211,27 @@ public class basePage {
 		element.sendKeys(valueToInput);
 	}
 	
+	public void sendkeyToElement(WebDriver driver, String locator, String valueToInput, String... values) {
+		WebElement element = getWebElement(driver, castRestParameter(locator, values));
+		element.clear();
+		element.sendKeys(valueToInput);
+	}
+	
 	public String getElementText(WebDriver driver, String locator) {
 		return getWebElement(driver, locator).getText();
 	}
 	
+	public String getElementText(WebDriver driver, String locator, String... values) {
+		return getWebElement(driver, castRestParameter(locator, values)).getText();
+	}
+	
 	public void selectItemInDefaultDropdown(WebDriver driver, String locator, String itemByText) {
 		Select select = new Select(getWebElement(driver, locator));
+		select.selectByVisibleText(itemByText);
+	}
+	
+	public void selectItemInDefaultDropdown(WebDriver driver, String locator, String itemByText, String... values) {
+		Select select = new Select(getWebElement(driver, castRestParameter(locator, values)));
 		select.selectByVisibleText(itemByText);
 	}
 	
@@ -211,7 +256,7 @@ public class basePage {
 		// Lưu ý 1: Locator chứa hết tất cả các item
 		// Lưu ý 2: Locator phải đến node cuối cùng chứa text
 		// Lấy hết tất cả các element (item) ra sau đó duyệt qua từng item
-		List<WebElement> allItems = new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.presenceOfAllElementsLocatedBy(getByXpath(childLocator)));
+		List<WebElement> allItems = new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.presenceOfAllElementsLocatedBy(getByLocator(childLocator)));
 
 		// Duyệt qua từng item getText của item đó ra
 		for (WebElement item : allItems) {
@@ -241,6 +286,10 @@ public class basePage {
 		return getWebElement(driver, locator).getAttribute(attributeName);
 	}
 	
+	public String getElementAttributeValue(WebDriver driver, String locator, String attributeName, String... values) {
+		return getWebElement(driver, castRestParameter(locator, values)).getAttribute(attributeName);
+	}
+	
 	public String getElementCssValue(WebDriver driver, String locator, String propertyName ) {
 		return getWebElement(driver, locator).getCssValue(propertyName);
 	}
@@ -267,12 +316,24 @@ public class basePage {
 		return getWebElement(driver, locator).isDisplayed();
 	}
 	
+	public boolean isElementDisplayed(WebDriver driver, String locator, String... values) {
+		return getWebElement(driver, castRestParameter(locator, values)).isDisplayed();
+	}
+	
 	public boolean isElementSelected(WebDriver driver, String locator) {
 		return getWebElement(driver, locator).isSelected();
 	}
 	
+	public boolean isElementSelected(WebDriver driver, String locator, String... values) {
+		return getWebElement(driver, castRestParameter(locator, values)).isSelected();
+	}
+	
 	public boolean isElementEnabled(WebDriver driver, String locator) {
 		return getWebElement(driver, locator).isEnabled();
+	}
+	
+	public boolean isElementEnabled(WebDriver driver, String locator, String... values) {
+		return getWebElement(driver, castRestParameter(locator, values)).isEnabled();
 	}
 	
 	public void switchToIframe(WebDriver driver, String locator) {
@@ -350,15 +411,27 @@ public class basePage {
 	}
 	
 	public void waitForElementVisible(WebDriver driver, String locator) {
-		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.visibilityOfElementLocated(getByXpath(locator)));
+		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.visibilityOfElementLocated(getByLocator(locator)));
+	}
+	
+	public void waitForElementVisible(WebDriver driver, String locator, String... values) {
+		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.visibilityOfElementLocated(getByLocator(castRestParameter(locator, values))));
 	}
 	
 	public void waitForElementInvisible(WebDriver driver, String locator) {
-		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.invisibilityOfElementLocated(getByXpath(locator)));
+		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.invisibilityOfElementLocated(getByLocator(locator)));
+	}
+	
+	public void waitForElementInvisible(WebDriver driver, String locator, String... values) {
+		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.invisibilityOfElementLocated(getByLocator(castRestParameter(locator, values))));
 	}
 	
 	public void waitForElementClickable(WebDriver driver, String locator) {
-		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.elementToBeClickable(getByXpath(locator)));
+		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.elementToBeClickable(getByLocator(locator)));
+	}
+	
+	public void waitForElementClickable(WebDriver driver, String locator, String... values) {
+		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.elementToBeClickable(getByLocator(castRestParameter(locator, values))));
 	}
 
 	public void sleepInSecond(long timeInSecond ) {

@@ -47,4 +47,25 @@ public class SideBarMyAccountPageObjects extends basePage {
 			clickToElement(driver, SideBarMyAccountPageUI.MY_DASHBOARD_LINK);
 			return PageGeneratorManager.getMyDashboardPage(driver);
 		}
+		
+		// Có return: Dùng cho số lượng ít page
+		public SideBarMyAccountPageObjects openSideBarLinkByPageNames(String pageName) {
+			waitForElementClickable(driver,SideBarMyAccountPageUI.DYNAMIC_SIDEBAR_LINK, pageName);
+			clickToElement(driver,SideBarMyAccountPageUI.DYNAMIC_SIDEBAR_LINK , pageName);
+			if(pageName.equals("My Orders")) {
+				return PageGeneratorManager.getMyOrderPage(driver);
+			} else if (pageName.equals("My Applications")) {
+				return PageGeneratorManager.getMyApplicationPage(driver);
+			} else if (pageName.equals("My Product Reviews")) {
+				return PageGeneratorManager.getMyProductReviewPage(driver);
+			} else {
+				return null;
+			}
+		}
+		
+		// Không có return về bất kỳ 1 page nào hết
+		public void openSideBarLinkByPageName(String pageName) {
+			waitForElementClickable(driver,SideBarMyAccountPageUI.DYNAMIC_SIDEBAR_LINK, pageName);
+			clickToElement(driver,SideBarMyAccountPageUI.DYNAMIC_SIDEBAR_LINK , pageName);
+		}
 }

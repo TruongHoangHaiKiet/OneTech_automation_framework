@@ -8,6 +8,7 @@ public class Topic_01_Data_Type {
 	static final String BROWSER_NAME = "Chrome"; // không cho phép override variable/ class/... - Constant
 	String studentName = "Automation FC";
 	boolean studentStatus;
+	static final Scanner scanner = new Scanner(System.in);
 	
 	public static void main(String[]args) {
 		int studentCount = 5;
@@ -25,7 +26,6 @@ public class Topic_01_Data_Type {
 		System.out.println(Topic_01_Data_Type.status);
 		System.out.println(Topic_01_Data_Type.BROWSER_NAME);
 		
-		Scanner scanner = new Scanner(System.in);
 		String name = scanner.nextLine();
 		System.out.println(name);
 		System.out.println(name);

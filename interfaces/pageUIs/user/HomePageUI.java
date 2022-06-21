@@ -20,6 +20,6 @@ public class HomePageUI {
 	// Bắt buộc phải viết hoa tất cả các ký tự. Ex: MY_ACCOUNT_LINK
 	// Phân tách bởi dấu _
 	
-	public static final String MY_ACCOUNT_LINK = "//div[@class='footer']//a[@title='My Account']";
+	public static final String MY_ACCOUNT_LINK = "xpath=//div[@class='footer']//a[@title='My Account']";
 	
 }
