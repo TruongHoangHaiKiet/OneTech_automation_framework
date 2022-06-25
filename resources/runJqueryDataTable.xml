@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite parallel="false" name="Tech Panda">
+
+	<parameter name="Url" value="https://www.jqueryscript.net/demo/CRUD-Data-Grid-Plugin-jQuery-Quickgrid/"/>
+  	
+  <test name="Run on CHROME browser">
+  	<parameter name="browser" value="firefox"/>
+    <classes>
+      <class name="com.jquery.data_table.Level_12_Data_Table"/>
+    </classes>
+  </test> 
+  
+ 
+  
+  
+</suite> 

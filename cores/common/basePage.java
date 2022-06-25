@@ -157,9 +157,10 @@ public class basePage {
 	// 3 - Những step nào có dùng element lại >=2 lần trở lên -> Khai báo 1 biến local
 	// 4 - Verify true/ false
 	// Các hàm trả về kiểu boolean luôn có tiền tố là is (isDisplayed/ isEnabled/ isSelected/ isMultiple/...)
-	private long longTimeOut = 30;
+	private long longTimeOut = GlobalConstants.LONG_TIMEOUT;
 
 	public String castRestParameter(String locator, String... values) {
+		// String.format dùng để chèn dữ liệu bên ngoài vào %s của 1 rest parameter
 		locator = String.format(locator, (Object[]) values);
 		return locator;
 	}

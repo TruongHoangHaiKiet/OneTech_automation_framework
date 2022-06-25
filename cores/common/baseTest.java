@@ -8,7 +8,6 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 
 public class baseTest {
 	WebDriver driver;
-	String projectPath = System.getProperty("user.dir");
 	
 	protected WebDriver getBrowserDriver(String browserName) {
 		BrowserList browserList = BrowserList.valueOf(browserName.toUpperCase());
@@ -35,9 +34,9 @@ public class baseTest {
 		}
 		
 		// Set thời gian chờ để tìm được element
-		driver.manage().timeouts().implicitlyWait(20, TimeUnit.SECONDS);
+		driver.manage().timeouts().implicitlyWait(GlobalConstants.LONG_TIMEOUT, TimeUnit.SECONDS);
 		driver.manage().window().maximize();
-		driver.get("http://live.techpanda.org/");
+		driver.get(GlobalConstants.LIVE_USER_URL);
 		return driver;
 	}
 	
@@ -66,7 +65,7 @@ public class baseTest {
 		}
 		
 		// Set thời gian chờ để tìm được element
-		driver.manage().timeouts().implicitlyWait(20, TimeUnit.SECONDS);
+		driver.manage().timeouts().implicitlyWait(GlobalConstants.LONG_TIMEOUT, TimeUnit.SECONDS);
 		driver.manage().window().maximize();
 		driver.get(urlValue);
 		return driver;
