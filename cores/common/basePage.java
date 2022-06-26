@@ -185,7 +185,7 @@ public class basePage {
 		else if (locator.startsWith("xpath=") || locator.startsWith("XPATH=") || locator.startsWith("XPath=") || locator.startsWith("Xpath=")) {
 			by = By.xpath(locator.substring(6));
 		}else {
-			throw new RuntimeException("Locator is not valid !");
+			throw new RuntimeException("Locator type is not valid !");
 		}
 		return by;
 	}
@@ -202,8 +202,8 @@ public class basePage {
 		getWebElement(driver, locator).click();
 	}
 	
-	public void clickToElement(WebDriver driver, String locator, String... values) {
-		getWebElement(driver, castRestParameter(locator, values)).click();
+	public void clickToElement(WebDriver driver, String locator, String... dynamicLocator) {
+		getWebElement(driver, castRestParameter(locator, dynamicLocator)).click();
 	}
 	
 	public void sendkeyToElement(WebDriver driver, String locator, String valueToInput) {
@@ -212,8 +212,8 @@ public class basePage {
 		element.sendKeys(valueToInput);
 	}
 	
-	public void sendkeyToElement(WebDriver driver, String locator, String valueToInput, String... values) {
-		WebElement element = getWebElement(driver, castRestParameter(locator, values));
+	public void sendkeyToElement(WebDriver driver, String locator, String valueToInput, String... dynamicLocator) {
+		WebElement element = getWebElement(driver, castRestParameter(locator, dynamicLocator));
 		element.clear();
 		element.sendKeys(valueToInput);
 	}
@@ -222,8 +222,8 @@ public class basePage {
 		return getWebElement(driver, locator).getText();
 	}
 	
-	public String getElementText(WebDriver driver, String locator, String... values) {
-		return getWebElement(driver, castRestParameter(locator, values)).getText();
+	public String getElementText(WebDriver driver, String locator, String... dynamicLocator) {
+		return getWebElement(driver, castRestParameter(locator, dynamicLocator)).getText();
 	}
 	
 	public void selectItemInDefaultDropdown(WebDriver driver, String locator, String itemByText) {
@@ -231,8 +231,8 @@ public class basePage {
 		select.selectByVisibleText(itemByText);
 	}
 	
-	public void selectItemInDefaultDropdown(WebDriver driver, String locator, String itemByText, String... values) {
-		Select select = new Select(getWebElement(driver, castRestParameter(locator, values)));
+	public void selectItemInDefaultDropdown(WebDriver driver, String locator, String itemByText, String... dynamicLocator) {
+		Select select = new Select(getWebElement(driver, castRestParameter(locator, dynamicLocator)));
 		select.selectByVisibleText(itemByText);
 	}
 	
@@ -287,8 +287,8 @@ public class basePage {
 		return getWebElement(driver, locator).getAttribute(attributeName);
 	}
 	
-	public String getElementAttributeValue(WebDriver driver, String locator, String attributeName, String... values) {
-		return getWebElement(driver, castRestParameter(locator, values)).getAttribute(attributeName);
+	public String getElementAttributeValue(WebDriver driver, String locator, String attributeName, String... dynamicLocator) {
+		return getWebElement(driver, castRestParameter(locator, dynamicLocator)).getAttribute(attributeName);
 	}
 	
 	public String getElementCssValue(WebDriver driver, String locator, String propertyName ) {
@@ -297,6 +297,10 @@ public class basePage {
 	
 	public int getListElementSize(WebDriver driver, String locator) {
 		return getListWebElement(driver, locator).size();
+	}
+	
+	public int getListElementSize(WebDriver driver, String locator, String... dynamicLocator) {
+		return getListWebElement(driver, castRestParameter(locator, dynamicLocator)).size();
 	}
 	
 	public void checkForCheckboxOrRadio(WebDriver driver, String locator) {
@@ -317,24 +321,24 @@ public class basePage {
 		return getWebElement(driver, locator).isDisplayed();
 	}
 	
-	public boolean isElementDisplayed(WebDriver driver, String locator, String... values) {
-		return getWebElement(driver, castRestParameter(locator, values)).isDisplayed();
+	public boolean isElementDisplayed(WebDriver driver, String locator, String... dynamicLocator) {
+		return getWebElement(driver, castRestParameter(locator, dynamicLocator)).isDisplayed();
 	}
 	
 	public boolean isElementSelected(WebDriver driver, String locator) {
 		return getWebElement(driver, locator).isSelected();
 	}
 	
-	public boolean isElementSelected(WebDriver driver, String locator, String... values) {
-		return getWebElement(driver, castRestParameter(locator, values)).isSelected();
+	public boolean isElementSelected(WebDriver driver, String locator, String... dynamicLocator) {
+		return getWebElement(driver, castRestParameter(locator, dynamicLocator)).isSelected();
 	}
 	
 	public boolean isElementEnabled(WebDriver driver, String locator) {
 		return getWebElement(driver, locator).isEnabled();
 	}
 	
-	public boolean isElementEnabled(WebDriver driver, String locator, String... values) {
-		return getWebElement(driver, castRestParameter(locator, values)).isEnabled();
+	public boolean isElementEnabled(WebDriver driver, String locator, String... dynamicLocator) {
+		return getWebElement(driver, castRestParameter(locator, dynamicLocator)).isEnabled();
 	}
 	
 	public void switchToIframe(WebDriver driver, String locator) {
@@ -368,6 +372,11 @@ public class basePage {
 	public void pressKeyToElement(WebDriver driver, String locator, Keys key) {
 		Actions action = new Actions(driver);
 		action.sendKeys(getWebElement(driver, locator), key).perform();
+	}
+	
+	public void pressKeyToElement(WebDriver driver, String locator, Keys key, String... dynamicLocator) {
+		Actions action = new Actions(driver);
+		action.sendKeys(getWebElement(driver, castRestParameter(locator, dynamicLocator)), key).perform();
 	}
 	
 	public void hightlightElement(WebDriver driver, String locator) {
@@ -415,24 +424,24 @@ public class basePage {
 		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.visibilityOfElementLocated(getByLocator(locator)));
 	}
 	
-	public void waitForElementVisible(WebDriver driver, String locator, String... values) {
-		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.visibilityOfElementLocated(getByLocator(castRestParameter(locator, values))));
+	public void waitForElementVisible(WebDriver driver, String locator, String... dynamicLocator) {
+		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.visibilityOfElementLocated(getByLocator(castRestParameter(locator, dynamicLocator))));
 	}
 	
 	public void waitForElementInvisible(WebDriver driver, String locator) {
 		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.invisibilityOfElementLocated(getByLocator(locator)));
 	}
 	
-	public void waitForElementInvisible(WebDriver driver, String locator, String... values) {
-		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.invisibilityOfElementLocated(getByLocator(castRestParameter(locator, values))));
+	public void waitForElementInvisible(WebDriver driver, String locator, String... dynamicLocator) {
+		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.invisibilityOfElementLocated(getByLocator(castRestParameter(locator, dynamicLocator))));
 	}
 	
 	public void waitForElementClickable(WebDriver driver, String locator) {
 		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.elementToBeClickable(getByLocator(locator)));
 	}
 	
-	public void waitForElementClickable(WebDriver driver, String locator, String... values) {
-		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.elementToBeClickable(getByLocator(castRestParameter(locator, values))));
+	public void waitForElementClickable(WebDriver driver, String locator, String... dynamicLocator) {
+		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.elementToBeClickable(getByLocator(castRestParameter(locator, dynamicLocator))));
 	}
 
 	public void sleepInSecond(long timeInSecond ) {
