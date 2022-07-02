@@ -1,5 +1,7 @@
 package common;
 
+import java.io.File;
+
 public class GlobalConstants {
 	// System info
 	public static final String PROJECT_PATH = System.getProperty("user.dir");
@@ -23,7 +25,7 @@ public class GlobalConstants {
 	public static final long LONG_TIMEOUT = 30;
 	
 	// Download/ Upload file
-	public static final String UPLOAD_PATH = PROJECT_PATH + "/uploadFiles/";
+	public static final String UPLOAD_PATH = PROJECT_PATH + File.separator + "uploadFiles" + File.separator;
 	public static final String DOWNLOAD_PATH = PROJECT_PATH + "/downloadFiles/";
 	
 	// Retry Case failed

@@ -13,11 +13,11 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
 import pageObjects.Navigation.FooterContainerPageObjects;
 import pageObjects.Navigation.PageGeneratorManager;
 import pageObjects.admin.AdminLoginPageObjects;
 import pageObjects.user.UserHomePageObjects;
+import pageUIs.Jquery.HomePageUIs;
 import pageUIs.admin.AdminBasePageUI;
 import pageUIs.user.UserBasePageUI;
 
@@ -440,6 +440,10 @@ public class basePage {
 		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.elementToBeClickable(getByLocator(locator)));
 	}
 	
+	public void waitForElementClickable(WebDriver driver, WebElement element) {
+		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.elementToBeClickable(element));
+	}
+	
 	public void waitForElementClickable(WebDriver driver, String locator, String... dynamicLocator) {
 		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.elementToBeClickable(getByLocator(castRestParameter(locator, dynamicLocator))));
 	}
@@ -451,6 +455,25 @@ public class basePage {
 			e.printStackTrace();
 		}
 	}
+	
+	public void uploadMultipleFiles (WebDriver driver, String... fileNames) {
+		String uploadFilePath = GlobalConstants.UPLOAD_PATH;
+		String fullFileName = "";
+		
+		for (String file : fileNames) {
+			fullFileName = fullFileName + uploadFilePath + file + "\n";
+			// 1 - fullFileName =  "" + ".../uploadFiles/" + "apple.png" + "\n";
+			// 2 - "" + ".../uploadFiles/" + "apple.png" + "\n" + ".../uploadFiles/" + "lenovo.png" + "\n";
+			// 3 - "" + ".../uploadFiles/" + "apple.png" + "\n" + ".../uploadFiles/" + "lenovo.png" + "\n" + ".../uploadFiles/" + "microsoft.png" + "\n"; 	
+		}
+		
+		//fullFileName = "" + ".../uploadFiles/" + "apple.png" + "\n" + ".../uploadFiles/" + "lenovo.png" + "\n" + ".../uploadFiles/" + "microsoft.png" + "\n";
+		fullFileName = fullFileName.trim();
+		// Chuỗi sau khi dùng trim(); fullFileName = ".../uploadFiles/" + "apple.png" + "\n" + ".../uploadFiles/" + "lenovo.png" + "\n" + ".../uploadFiles/" + "microsoft.png"
+		getWebElement(driver, HomePageUIs.UPLOAD_FILE).sendKeys(fullFileName);
+	}
+	
+	
 	
 	public FooterContainerPageObjects getFooterContainerPage(WebDriver driver) {
 		return new FooterContainerPageObjects(driver);

@@ -1,7 +1,10 @@
 package pageObjects.Jquery;
 
+import java.util.List;
+
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 
 import common.basePage;
 import pageUIs.Jquery.HomePageUIs;
@@ -53,6 +56,26 @@ public class HomePageObjects extends basePage {
 	public void clickOnLoadData() {
 		waitForElementClickable(driver, HomePageUIs.DEMO_LOAD_DATA_BTN);
 		clickToElement(driver, HomePageUIs.DEMO_LOAD_DATA_BTN);
+	}
+
+	public boolean isFileNameLoadedSuccess(String fileName) {
+		waitForElementVisible(driver, HomePageUIs.IMAGE_FILE_NAME_LOADED, fileName);
+		return isElementDisplayed(driver, HomePageUIs.IMAGE_FILE_NAME_LOADED, fileName);
+	}
+
+	public void clickOnStartButton() {
+		List<WebElement> startButtonElements = getListWebElement(driver, HomePageUIs.START_UPLOAD_BTN);
+		for (WebElement startButton : startButtonElements) {
+			waitForElementClickable(driver, startButton);
+			startButton.click();
+			sleepInSecond(2);
+		}
+		
+	}
+
+	public boolean isFileNameUploadedSuccess(String fileName) {
+		waitForElementVisible(driver, HomePageUIs.IMAGE_FILE_NAME_UPLOADED, fileName);
+		return isElementDisplayed(driver, HomePageUIs.IMAGE_FILE_NAME_UPLOADED, fileName);
 	}
 	
 	
