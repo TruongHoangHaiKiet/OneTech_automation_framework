@@ -10,11 +10,14 @@
       <class name="com.techpanda.account.Level_04_Multiple_Browsers"/>
     </classes>
   </test>  -->
-  	
+  
+  <listeners>
+  		<listener class-name='common.MethodListener'/>
+  </listeners>
   <test name="Run on CHROME browser">
   	<parameter name="browser" value="firefox"/>
     <classes>
-      <class name="com.techpanda.account.Level_11_Global_Constants"/>
+      <class name="com.techpanda.account.Level_14_Assert_Verify"/>
     </classes>
   </test> 
   
