@@ -5,7 +5,6 @@ import org.testng.annotations.Test;
 import common.baseTest;
 
 import org.testng.annotations.BeforeClass;
-import org.testng.annotations.Listeners;
 import org.testng.annotations.Parameters;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterClass;
@@ -16,7 +15,6 @@ import pageObjects.user.UserHomePageObjects;
 import pageObjects.user.UserLoginPageObjects;
 import pageObjects.user.MyDashboardPageObjects;
 
-@Listeners(common.MethodListener.class)
 public class Level_14_Assert_Verify extends baseTest { // Dùng kế thừa sẽ không cần thông qua object/ instance để call data nữa
 	// Khai báo = Declare
 	WebDriver driver;

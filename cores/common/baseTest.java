@@ -3,6 +3,8 @@ package common;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.Reporter;
@@ -11,6 +13,12 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 
 public class baseTest {
 	WebDriver driver;
+	protected final Log log;
+	
+	public baseTest() {
+		log = LogFactory.getLog(getClass());
+	}
+	
 	
 	protected WebDriver getBrowserDriver(String browserName) {
 		BrowserList browserList = BrowserList.valueOf(browserName.toUpperCase());
@@ -83,10 +91,12 @@ public class baseTest {
 		boolean status = true;
 		try {
 			Assert.assertTrue(condition);
+			log.info("-------------------------- Passed -----------------------------");
 		} catch (Throwable e) {
 			status = false;
 			VerificationFailures.getFailures().addFailureForTest(Reporter.getCurrentTestResult(), e);
 			Reporter.getCurrentTestResult().setThrowable(e);
+			log.info("-------------------------- Failed -----------------------------");
 		}
 		return status;
 	}
@@ -95,10 +105,12 @@ public class baseTest {
 		boolean status = true;
 		try {
 			Assert.assertFalse(condition);
+			log.info("-------------------------- Passed -----------------------------");
 		} catch (Throwable e) {
 			status = false;
 			VerificationFailures.getFailures().addFailureForTest(Reporter.getCurrentTestResult(), e);
 			Reporter.getCurrentTestResult().setThrowable(e);
+			log.info("-------------------------- Failed -----------------------------");
 		}
 		return status;
 	}
@@ -106,11 +118,13 @@ public class baseTest {
 	protected boolean verifyEquals(Object actual, Object expected) {
 		boolean status = true;
 		try {
-			Assert.assertEquals(status, status);
+			Assert.assertEquals(actual, expected);
+			log.info("-------------------------- Passed -----------------------------");
 		} catch (Throwable e) {
 			status = false;
 			VerificationFailures.getFailures().addFailureForTest(Reporter.getCurrentTestResult(), e);
 			Reporter.getCurrentTestResult().setThrowable(e);
+			log.info("-------------------------- Failed -----------------------------");
 		}
 		return status;
 	}
