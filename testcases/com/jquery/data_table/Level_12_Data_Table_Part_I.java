@@ -1,7 +1,8 @@
 package com.jquery.data_table;
 
 import org.testng.annotations.Test;
-import common.baseTest;
+
+import commons.baseTest;
 import pageObjects.Jquery.HomePageObjects;
 import pageObjects.Jquery.PageGeneratorManager;
 

@@ -1,4 +1,4 @@
-package common;
+package commons;
 
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
@@ -12,7 +12,7 @@ import org.testng.Reporter;
 import io.github.bonigarcia.wdm.WebDriverManager;
 
 public class baseTest {
-	WebDriver driver;
+	private WebDriver driver;
 	protected final Log log;
 	
 	public baseTest() {
@@ -129,5 +129,8 @@ public class baseTest {
 		return status;
 	}
 	
+	public WebDriver getDriver() {
+		return this.driver;
+	}
 }
 

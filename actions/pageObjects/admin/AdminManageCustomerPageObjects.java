@@ -2,7 +2,7 @@ package pageObjects.admin;
 
 import org.openqa.selenium.WebDriver;
 
-import common.basePage;
+import commons.basePage;
 import pageUIs.admin.AdminManageCustomerPageUI;
 
 public class AdminManageCustomerPageObjects extends basePage {

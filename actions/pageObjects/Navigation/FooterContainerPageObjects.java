@@ -2,7 +2,7 @@ package pageObjects.Navigation;
 
 import org.openqa.selenium.WebDriver;
 
-import common.basePage;
+import commons.basePage;
 import pageObjects.user.AboutUsPageObjects;
 import pageObjects.user.MyAccountPageObjects;
 import pageObjects.user.SiteMapPageObjects;

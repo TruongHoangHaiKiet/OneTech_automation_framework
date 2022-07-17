@@ -1,4 +1,4 @@
-package common;
+package commons;
 
 import org.apache.log4j.AppenderSkeleton;
 import org.apache.log4j.spi.LoggingEvent;
@@ -21,10 +21,6 @@ public class TestNGAppender extends AppenderSkeleton {
 		return true;
 	}
 
-	/**
-	 * Insert log message into ReportNG
-	 * @param logMessage
-	 */
 	public void info(String logMessage) {
 		Reporter.log(logMessage);
 	}

@@ -2,11 +2,12 @@ package com.techpanda.account;
 
 import org.testng.annotations.Test;
 
-import common.baseTest;
+import commons.baseTest;
 
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 
 import pageObjects.Navigation.PageGeneratorManager;
@@ -15,7 +16,7 @@ import pageObjects.user.UserHomePageObjects;
 import pageObjects.user.UserLoginPageObjects;
 import pageObjects.user.MyDashboardPageObjects;
 
-public class Level_15_Logs extends baseTest { // Dùng kế thừa sẽ không cần thông qua object/ instance để call data nữa
+public class Level_15_Logs_ReportNG extends baseTest { // Dùng kế thừa sẽ không cần thông qua object/ instance để call data nữa
 	// Khai báo = Declare
 	WebDriver driver;
 	UserHomePageObjects homePage;
@@ -56,10 +57,10 @@ public class Level_15_Logs extends baseTest { // Dùng kế thừa sẽ không c
 		loginPage.clickToLoginButton();
 		
 		log.info("Login_01: Verify error message with blank email");
-		verifyEquals(loginPage.getEmailEmptyErrorMessage(), "This is a required field.");
+		Assert.assertEquals(loginPage.getEmailEmptyErrorMessage(), "This is a required field.");
 		
 		log.info("Login_01: Verify error message with blank password");
-		verifyEquals(loginPage.getPasswordEmptyErrorMessage(), "This is a required field.");
+		Assert.assertEquals(loginPage.getPasswordEmptyErrorMessage(), "This is a required field.");
 	}
 
 	@Test
@@ -78,44 +79,48 @@ public class Level_15_Logs extends baseTest { // Dùng kế thừa sẽ không c
 		loginPage.clickToLoginButton();
 		
 		log.info("Login_02: Verify Email invalid error message");
-		verifyEquals(loginPage.getEmailInvalidErrorMessage(), "Please enter a valid email address. For example johndoe@domain.com.");
+		Assert.assertEquals(loginPage.getEmailInvalidErrorMessage(), "Please enter a valid email address. For example johndoe@domain.com.");
 	}
 
 	@Test
 	public void TC_03_LoginWithIncorrectEmail() {
+		log.info("Login_03: Navigate to login page");
 		loginPage = homePage.clickToMyAccountLink();
 		
 		loginPage.inputToEmailTextbox("auto_test" + getRandomNumber() + "@live.com");
 		loginPage.inputToPasswordTextbox("123456");
 		loginPage.clickToLoginButton();
 
-		verifyEquals(loginPage.getEmailIncorrectErrorMessage(), "Invalid login or password.");
+		Assert.assertEquals(loginPage.getEmailIncorrectErrorMessage(), "Invalid login or password.");
 	}
 
 	@Test
 	public void TC_04_LoginWithInvalidPassword() {
+		log.info("Login_04: Navigate to login page");
 		loginPage = homePage.clickToMyAccountLink();
 		
 		loginPage.inputToEmailTextbox("auto_test" + getRandomNumber() + "@live.com");
 		loginPage.inputToPasswordTextbox("123");
 		loginPage.clickToLoginButton();
 
-		verifyEquals(loginPage.getPasswordInvalidErrorMessage(), "Please enter 6 or more characters without leading or trailing spaces.");
+		Assert.assertEquals(loginPage.getPasswordInvalidErrorMessage(), "Please enter 6 or more characters without leading or trailing spaces.");
 	}
 
 	@Test
 	public void TC_05_LoginWithIncorrectPassword() {
+		log.info("Login_05: Navigate to login page");
 		loginPage = homePage.clickToMyAccountLink();
 		
 		loginPage.inputToEmailTextbox("auto_test" + getRandomNumber() + "@live.com");
 		loginPage.inputToPasswordTextbox(getRandomNumber() + "");
 		loginPage.clickToLoginButton();
 		
-		verifyEquals(loginPage.getPasswordIncorrectErrorMessage(), "Invalid login or password.");
+		Assert.assertEquals(loginPage.getPasswordIncorrectErrorMessage(), "Invalid login or password.");
 	}
 
 	@Test
 	public void TC_06_LoginWithValidEmailAndPassword() {
+		log.info("Login_06: Navigate to login page");
 		loginPage = homePage.clickToMyAccountLink();
 		
 		log.info("Login_06: Input 'Email' field with value " + emailAddress);
@@ -125,8 +130,9 @@ public class Level_15_Logs extends baseTest { // Dùng kế thừa sẽ không c
 		loginPage.inputToPasswordTextbox("123123");
 		myDashboardPage = loginPage.clickToLoginButton();	
 		
-		verifyTrue(myDashboardPage.getInfoContactText("Automation FC"));
-		verifyTrue(myDashboardPage.getInfoContactText("automationfc.vn@gmail.com"));
+		log.info("Login_06: Verify contact infor is displayed");
+		Assert.assertFalse(myDashboardPage.getInfoContactText("Automation FC"));
+		Assert.assertTrue(myDashboardPage.getInfoContactText("automationfc.vn@gmail.com"));
 		
 	}
 	

@@ -1,4 +1,4 @@
-package common;
+package commons;
 
 import java.util.List;
 import org.testng.IInvokedMethod;

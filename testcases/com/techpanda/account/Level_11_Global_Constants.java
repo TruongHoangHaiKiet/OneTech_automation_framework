@@ -2,8 +2,8 @@ package com.techpanda.account;
 
 import org.testng.annotations.Test;
 
-import common.GlobalConstants;
-import common.baseTest;
+import commons.GlobalConstants;
+import commons.baseTest;
 
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;

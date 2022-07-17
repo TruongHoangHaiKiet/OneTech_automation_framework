@@ -2,7 +2,7 @@ package com.techpanda.account;
 
 import org.testng.annotations.Test;
 
-import common.baseTest;
+import commons.baseTest;
 import pageFactory.user.HomePageObjects;
 import pageFactory.user.LoginPageObjects;
 import pageFactory.user.MyDashboardPageObjects;

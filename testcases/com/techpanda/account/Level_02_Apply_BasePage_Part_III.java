@@ -1,6 +1,9 @@
 package com.techpanda.account;
 
 import org.testng.annotations.Test;
+
+import commons.basePage;
+
 import org.testng.annotations.BeforeClass;
 
 import java.util.Random;
@@ -9,7 +12,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
-import common.basePage;
 
 public class Level_02_Apply_BasePage_Part_III extends basePage { // Dùng kế thừa sẽ không cần thông qua object/ instance để call data nữa
 	// Khai báo = Declare

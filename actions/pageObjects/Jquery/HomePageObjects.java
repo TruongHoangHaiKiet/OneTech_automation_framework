@@ -6,7 +6,7 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-import common.basePage;
+import commons.basePage;
 import pageUIs.Jquery.HomePageUIs;
 
 public class HomePageObjects extends basePage {

@@ -1,7 +1,8 @@
 package com.jquery.upload;
 
 import org.testng.annotations.Test;
-import common.baseTest;
+
+import commons.baseTest;
 import pageObjects.Jquery.HomePageObjects;
 
 import org.testng.annotations.BeforeClass;

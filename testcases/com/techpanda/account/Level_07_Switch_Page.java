@@ -2,7 +2,7 @@ package com.techpanda.account;
 
 import org.testng.annotations.Test;
 
-import common.baseTest;
+import commons.baseTest;
 
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
