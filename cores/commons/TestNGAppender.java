@@ -20,7 +20,11 @@ public class TestNGAppender extends AppenderSkeleton {
 	public boolean requiresLayout() {
 		return true;
 	}
-
+	
+	/**
+	 * Insert log message into ReportNG
+	 * @param logMessage
+	 */
 	public void info(String logMessage) {
 		Reporter.log(logMessage);
 	}
