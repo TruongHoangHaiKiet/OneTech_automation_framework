@@ -57,7 +57,7 @@ public class Level_15_Logs_ReportNG extends baseTest { // Dùng kế thừa sẽ
 		loginPage.clickToLoginButton();
 		
 		log.info("Login_01: Verify error message with blank email");
-		Assert.assertEquals(loginPage.getEmailEmptyErrorMessage(), "This is a required field.");
+		Assert.assertEquals(loginPage.getEmailEmptyErrorMessage(), "This is a required field....");
 		
 		log.info("Login_01: Verify error message with blank password");
 		Assert.assertEquals(loginPage.getPasswordEmptyErrorMessage(), "This is a required field.");

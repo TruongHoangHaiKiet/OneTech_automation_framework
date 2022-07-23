@@ -41,16 +41,16 @@ public class ReportNGListener implements ITestListener {
 		WebDriver driver = ((baseTest) testClass).getDriver();
 		
 		// Chụp hình và đưa vào Report HTML
-		String screenshotPath = captureScreenshot(driver, iTestResult.getName()); // iTestResult.getName() lấy ra tên TC
+		String screenshotPath = captureScreenshotAsBase64(driver, iTestResult.getName()); // iTestResult.getName() lấy ra tên TC
 		
 		// Trạng thái của testcase là pass/ fail/ skip
 		Reporter.getCurrentTestResult();
-		Reporter.log("<br><a target=\"_blank\" href=\"file:///" + screenshotPath + "\">" + "<img src=\"file:///" + screenshotPath + "\" " + "height='100' width='150'/> " + "</a></br>");
+		Reporter.log("<br><a target=\"_blank\" href=\"data:image/png;base64," + screenshotPath + "\">" + "<img src=\"data:image/png;base64," + screenshotPath + "\" " + "height='100' width='150'/> " + "</a></br>");
 		Reporter.setCurrentTestResult(null);
 		
 	}
 	
-	public String captureScreenshot(WebDriver driver, String screenshotName) {
+	public String captureScreenshotAsFile(WebDriver driver, String screenshotName) {
 		try {
 			Calendar calendar = Calendar.getInstance();
 			SimpleDateFormat formater = new SimpleDateFormat("dd_MM_yyyy_hh_mm_ss");
@@ -64,7 +64,10 @@ public class ReportNGListener implements ITestListener {
 			}
 		}
 		
-
+	public String captureScreenshotAsBase64(WebDriver driver, String screenshotName) {
+		return ((TakesScreenshot) driver).getScreenshotAs(OutputType.BASE64);
+	}
+	
 	@Override
 	public void onTestSkipped(ITestResult result) {
 		// TODO Auto-generated method stub

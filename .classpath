@@ -45,6 +45,17 @@
 	<classpathentry kind="lib" path="libReportNG/guice-3.0.jar"/>
 	<classpathentry kind="lib" path="libReportNG/reportng-1.1.4.jar" sourcepath="libReportNG/reportng-1.1.4-sources.jar"/>
 	<classpathentry kind="lib" path="libReportNG/velocity-1.4.jar"/>
+	<classpathentry kind="lib" path="libExtentVer4/bsh-2.0b4.jar"/>
+	<classpathentry kind="lib" path="libExtentVer4/bson-3.3.0.jar"/>
+	<classpathentry kind="lib" path="libExtentVer4/extentreports-4.0.9.jar"/>
+	<classpathentry kind="lib" path="libExtentVer4/freemarker-2.3.23.jar"/>
+	<classpathentry kind="lib" path="libExtentVer4/httpclient-4.5.2.jar"/>
+	<classpathentry kind="lib" path="libExtentVer4/httpcore-4.4.4.jar"/>
+	<classpathentry kind="lib" path="libExtentVer4/httpmime-4.5.2.jar"/>
+	<classpathentry kind="lib" path="libExtentVer4/jcommander-1.48.jar"/>
+	<classpathentry kind="lib" path="libExtentVer4/mongodb-driver-3.3.0.jar"/>
+	<classpathentry kind="lib" path="libExtentVer4/mongodb-driver-core-3.3.0.jar"/>
+	<classpathentry kind="lib" path="libExtentVer4/testng-6.9.10.jar"/>
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-11">
 		<attributes>
 			<attribute name="module" value="true"/>

@@ -503,3 +503,73 @@
 [2022-07-17 10:43:02,743] Login_06: Input 'Email' field with value automationfc.vn@gmail.com
 [2022-07-17 10:43:03,019] Login_06: Input 'Password' field with value 123123
 [2022-07-17 10:43:05,876] Login_06: Verify contact infor is displayed
+[2022-07-17 15:55:46,477] Login_01: Navigate to login page
+[2022-07-17 15:55:51,888] Login_01: Input 'Email' field with blank text
+[2022-07-17 15:55:56,263] Login_01: Input 'Password' field with blank text
+[2022-07-17 15:55:56,346] Login_01: Click login button
+[2022-07-17 15:55:56,728] Login_01: Verify error message with blank email
+[2022-07-17 15:55:56,829] Login_01: Verify error message with blank password
+[2022-07-17 15:55:56,949] Login_02: Navigate to login page
+[2022-07-17 15:55:58,387] Login_02: Input 'Email' field with invalid email
+[2022-07-17 15:55:58,495] Login_02: Input 'Password' field with valid password
+[2022-07-17 15:55:58,591] Login_02: Click login button
+[2022-07-17 15:55:58,920] Login_02: Verify Email invalid error message
+[2022-07-17 15:55:59,002] Login_03: Navigate to login page
+[2022-07-17 15:56:02,561] Login_04: Navigate to login page
+[2022-07-17 15:56:04,242] Login_05: Navigate to login page
+[2022-07-17 15:56:07,368] Login_06: Navigate to login page
+[2022-07-17 15:56:08,546] Login_06: Input 'Email' field with value automationfc.vn@gmail.com
+[2022-07-17 15:56:08,645] Login_06: Input 'Password' field with value 123123
+[2022-07-17 15:56:11,475] Login_06: Verify contact infor is displayed
+[2022-07-17 16:25:03,930] Login_01: Navigate to login page
+[2022-07-17 16:25:08,436] Login_01: Input 'Email' field with blank text
+[2022-07-17 16:25:08,516] Login_01: Input 'Password' field with blank text
+[2022-07-17 16:25:08,598] Login_01: Click login button
+[2022-07-17 16:25:08,957] Login_01: Verify error message with blank email
+[2022-07-17 16:25:09,062] Login_01: Verify error message with blank password
+[2022-07-17 16:25:09,159] Login_02: Navigate to login page
+[2022-07-17 16:25:10,653] Login_02: Input 'Email' field with invalid email
+[2022-07-17 16:25:10,753] Login_02: Input 'Password' field with valid password
+[2022-07-17 16:25:10,869] Login_02: Click login button
+[2022-07-17 16:25:11,222] Login_02: Verify Email invalid error message
+[2022-07-17 16:25:11,271] Login_03: Navigate to login page
+[2022-07-17 16:25:14,219] Login_04: Navigate to login page
+[2022-07-17 16:25:15,998] Login_05: Navigate to login page
+[2022-07-17 16:25:18,929] Login_06: Navigate to login page
+[2022-07-17 16:25:20,086] Login_06: Input 'Email' field with value automationfc.vn@gmail.com
+[2022-07-17 16:25:20,186] Login_06: Input 'Password' field with value 123123
+[2022-07-17 16:25:21,676] Login_06: Verify contact infor is displayed
+[2022-07-17 16:30:25,074] Login_01: Navigate to login page
+[2022-07-17 16:30:29,592] Login_01: Input 'Email' field with blank text
+[2022-07-17 16:30:29,668] Login_01: Input 'Password' field with blank text
+[2022-07-17 16:30:29,748] Login_01: Click login button
+[2022-07-17 16:30:30,147] Login_01: Verify error message with blank email
+[2022-07-17 16:30:30,383] Login_02: Navigate to login page
+[2022-07-17 16:30:31,745] Login_02: Input 'Email' field with invalid email
+[2022-07-17 16:30:31,839] Login_02: Input 'Password' field with valid password
+[2022-07-17 16:30:31,917] Login_02: Click login button
+[2022-07-17 16:30:32,218] Login_02: Verify Email invalid error message
+[2022-07-17 16:30:32,288] Login_03: Navigate to login page
+[2022-07-17 16:30:36,096] Login_04: Navigate to login page
+[2022-07-17 16:30:37,898] Login_05: Navigate to login page
+[2022-07-17 16:31:09,816] Login_06: Navigate to login page
+[2022-07-17 16:31:11,390] Login_06: Input 'Email' field with value automationfc.vn@gmail.com
+[2022-07-17 16:31:11,473] Login_06: Input 'Password' field with value 123123
+[2022-07-17 16:31:13,012] Login_06: Verify contact infor is displayed
+[2022-07-19 21:27:03,163] Login_01: Navigate to login page
+[2022-07-19 21:27:11,864] Login_01: Input 'Email' field with blank text
+[2022-07-19 21:27:12,142] Login_01: Input 'Password' field with blank text
+[2022-07-19 21:27:12,382] Login_01: Click login button
+[2022-07-19 21:27:13,049] Login_01: Verify error message with blank email
+[2022-07-19 21:27:13,661] Login_02: Navigate to login page
+[2022-07-19 21:27:15,981] Login_02: Input 'Email' field with invalid email
+[2022-07-19 21:27:16,297] Login_02: Input 'Password' field with valid password
+[2022-07-19 21:27:16,573] Login_02: Click login button
+[2022-07-19 21:27:17,154] Login_02: Verify Email invalid error message
+[2022-07-19 21:27:17,272] Login_03: Navigate to login page
+[2022-07-19 21:27:23,208] Login_04: Navigate to login page
+[2022-07-19 21:27:27,708] Login_05: Navigate to login page
+[2022-07-19 21:27:33,668] Login_06: Navigate to login page
+[2022-07-19 21:27:36,108] Login_06: Input 'Email' field with value automationfc.vn@gmail.com
+[2022-07-19 21:27:36,366] Login_06: Input 'Password' field with value 123123
+[2022-07-19 21:27:38,954] Login_06: Verify contact infor is displayed
