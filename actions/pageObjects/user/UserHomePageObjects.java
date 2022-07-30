@@ -3,6 +3,7 @@ package pageObjects.user;
 import org.openqa.selenium.WebDriver;
 
 import commons.basePage;
+import io.qameta.allure.Step;
 import pageObjects.Navigation.PageGeneratorManager;
 import pageUIs.user.HomePageUI;
 
@@ -26,6 +27,7 @@ public class UserHomePageObjects extends basePage {
 		this.driver = driver;
 	}
 	
+	@Step("Click to My account link")
 	public UserLoginPageObjects clickToMyAccountLink() {
 		waitForElementClickable(driver, HomePageUI.MY_ACCOUNT_LINK);
 		clickToElement(driver, HomePageUI.MY_ACCOUNT_LINK);

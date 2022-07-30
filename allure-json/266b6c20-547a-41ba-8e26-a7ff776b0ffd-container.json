@@ -1,0 +1,1 @@
+{"uuid":"266b6c20-547a-41ba-8e26-a7ff776b0ffd","name":"Tech Panda","children":["87d6efd3-f51e-48a9-8165-8bae978112ca"],"befores":[{"name":"deleteAllFilesInScreenshotFolder","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1659157105472,"stop":1659157105487}],"afters":[],"links":[],"start":1659157105437,"stop":1659157154842}
