@@ -26,7 +26,7 @@ public class Level_16_Extent_Report extends baseTest { // Dùng kế thừa sẽ
 	UserLoginPageObjects loginPage;
 	MyDashboardPageObjects myDashboardPage;
 	AccountInformationPageObjects accountInformationPage;
-	String emailAddress, password;
+	String emailAddress, password, browserName;
 	
 	// Khai báo + Khởi tạo = Declare + Initial
 	String osName = System.getProperty("os.name");
@@ -34,6 +34,7 @@ public class Level_16_Extent_Report extends baseTest { // Dùng kế thừa sẽ
 	@Parameters("browser")
 	@BeforeClass
 	public void beforeClass(String browserName) {
+		this.browserName = browserName.toUpperCase();
 		driver = getBrowserDriver(browserName);
 		emailAddress = "afc" + getRandomNumber() + "@mail.vn";
 		
@@ -46,7 +47,7 @@ public class Level_16_Extent_Report extends baseTest { // Dùng kế thừa sẽ
 
 	@Test
 	public void TC_01_LoginWithEmptyEmailAndPassword(Method method) {
-		ExtentManager.startTest(method.getName(), "TC_01_LoginWithEmptyEmailAndPassword");
+		ExtentManager.startTest(method.getName() + "_" + browserName, "TC_01_LoginWithEmptyEmailAndPassword");
 		// Home Page > click My account > Login Page
 		ExtentManager.getTest().log(Status.INFO, "Login_01 - Step 01: Click to My Account");
 		loginPage = homePage.clickToMyAccountLink();
@@ -68,7 +69,7 @@ public class Level_16_Extent_Report extends baseTest { // Dùng kế thừa sẽ
 	@Test
 	public void TC_02_LoginWithInvalidEmail(Method method) {
 		// Home Page > click My account > Login Page
-		ExtentManager.startTest(method.getName(), "TC_02_LoginWithInvalidEmail");
+		ExtentManager.startTest(method.getName() + "_" + browserName, "TC_02_LoginWithInvalidEmail");
 		ExtentManager.getTest().log(Status.INFO, "Login_02 - Step 01: Click to My Account");
 		loginPage = homePage.clickToMyAccountLink();
 		
@@ -87,7 +88,7 @@ public class Level_16_Extent_Report extends baseTest { // Dùng kế thừa sẽ
 
 	@Test
 	public void TC_03_LoginWithIncorrectEmail(Method method) {
-		ExtentManager.startTest(method.getName(), "TC_03_LoginWithIncorrectEmail");
+		ExtentManager.startTest(method.getName() + "_" + browserName, "TC_03_LoginWithIncorrectEmail");
 		ExtentManager.getTest().log(Status.INFO, "Login_03 - Step 01: Click to My Account");
 		loginPage = homePage.clickToMyAccountLink();
 		
@@ -100,7 +101,7 @@ public class Level_16_Extent_Report extends baseTest { // Dùng kế thừa sẽ
 
 	@Test
 	public void TC_04_LoginWithInvalidPassword(Method method) {
-		ExtentManager.startTest(method.getName(), "TC_04_LoginWithInvalidPassword");
+		ExtentManager.startTest(method.getName() + "_" + browserName, "TC_04_LoginWithInvalidPassword");
 		ExtentManager.getTest().log(Status.INFO, "Login_04 - Step 01: Click to My Account");
 		loginPage = homePage.clickToMyAccountLink();
 		
@@ -113,7 +114,7 @@ public class Level_16_Extent_Report extends baseTest { // Dùng kế thừa sẽ
 
 	@Test
 	public void TC_05_LoginWithIncorrectPassword(Method method) {
-		ExtentManager.startTest(method.getName(), "TC_05_LoginWithIncorrectPassword");
+		ExtentManager.startTest(method.getName() + "_" + browserName, "TC_05_LoginWithIncorrectPassword");
 		ExtentManager.getTest().log(Status.INFO, "Login_05 - Step 01: Click to My Account");
 		loginPage = homePage.clickToMyAccountLink();
 		
@@ -126,7 +127,7 @@ public class Level_16_Extent_Report extends baseTest { // Dùng kế thừa sẽ
 
 	@Test
 	public void TC_06_LoginWithValidEmailAndPassword(Method method) {
-		ExtentManager.startTest(method.getName(), "TC_06_LoginWithValidEmailAndPassword");
+		ExtentManager.startTest(method.getName() + "_" + browserName, "TC_06_LoginWithValidEmailAndPassword");
 		ExtentManager.getTest().log(Status.INFO, "Login_06 - Step 01: Click to My Account");
 		loginPage = homePage.clickToMyAccountLink();
 		
