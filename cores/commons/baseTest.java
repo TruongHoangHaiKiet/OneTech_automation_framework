@@ -1,6 +1,7 @@
 package commons;
 
 import java.io.File;
+import java.util.Date;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
@@ -88,7 +89,12 @@ public class baseTest {
 		Random rand = new Random();
 		return rand.nextInt(999999);
 	}
-
+	
+	protected String getCurrentTime() {
+		Date date = new Date();
+		return date.toString();
+	}
+	
 	protected boolean verifyTrue(boolean condition) {
 		boolean status = true;
 		try {

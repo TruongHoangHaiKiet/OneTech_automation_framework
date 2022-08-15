@@ -24,7 +24,7 @@ public class HomePageObjects extends basePage {
 
 	public boolean isRowValuesDisplay(String femalesValue, String countryValue, String maleValue, String totalValue) {
 		waitForElementVisible(driver, HomePageUIs.ROW_VALUES, femalesValue, countryValue, maleValue, totalValue);
-		return isElementDisplayed(driver, HomePageUIs.ROW_VALUES, femalesValue, countryValue, maleValue, totalValue);
+		return isElementDisplayedInDOM(driver, HomePageUIs.ROW_VALUES, femalesValue, countryValue, maleValue, totalValue);
 	}
 
 	public void clickOnActionIconByCountryName(String countryName, String actionName) {
@@ -39,7 +39,7 @@ public class HomePageObjects extends basePage {
 
 	public boolean isPageNumberActived(String pageNumberActived) {
 		waitForElementVisible(driver, HomePageUIs.PAGE_NUMBER_ACTIVED, pageNumberActived);
-		return isElementDisplayed(driver, HomePageUIs.PAGE_NUMBER_ACTIVED, pageNumberActived);
+		return isElementDisplayedInDOM(driver, HomePageUIs.PAGE_NUMBER_ACTIVED, pageNumberActived);
 	}
 
 	public void enterToTextboxByHeaderNameAndRowName(String headerName, String rowIndex, String valueToInput) {
@@ -60,7 +60,7 @@ public class HomePageObjects extends basePage {
 
 	public boolean isFileNameLoadedSuccess(String fileName) {
 		waitForElementVisible(driver, HomePageUIs.IMAGE_FILE_NAME_LOADED, fileName);
-		return isElementDisplayed(driver, HomePageUIs.IMAGE_FILE_NAME_LOADED, fileName);
+		return isElementDisplayedInDOM(driver, HomePageUIs.IMAGE_FILE_NAME_LOADED, fileName);
 	}
 
 	public void clickOnStartButton() {
@@ -75,7 +75,7 @@ public class HomePageObjects extends basePage {
 
 	public boolean isFileNameUploadedSuccess(String fileName) {
 		waitForElementVisible(driver, HomePageUIs.IMAGE_FILE_NAME_UPLOADED, fileName);
-		return isElementDisplayed(driver, HomePageUIs.IMAGE_FILE_NAME_UPLOADED, fileName);
+		return isElementDisplayedInDOM(driver, HomePageUIs.IMAGE_FILE_NAME_UPLOADED, fileName);
 	}
 	
 	

@@ -1,7 +1,9 @@
 package commons;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
@@ -158,6 +160,7 @@ public class basePage {
 	// 4 - Verify true/ false
 	// Các hàm trả về kiểu boolean luôn có tiền tố là is (isDisplayed/ isEnabled/ isSelected/ isMultiple/...)
 	private long longTimeOut = GlobalConstants.LONG_TIMEOUT;
+	private long shortTimeOut = GlobalConstants.SHORT_TIMEOUT;
 
 	public String castRestParameter(String locator, String... values) {
 		// String.format dùng để chèn dữ liệu bên ngoài vào %s của 1 rest parameter
@@ -317,12 +320,41 @@ public class basePage {
 		}
 	}
 	
-	public boolean isElementDisplayed(WebDriver driver, String locator) {
+	// Element visible in DOM
+	// Element invisible in DOM
+	public boolean isElementDisplayedInDOM(WebDriver driver, String locator) {
 		return getWebElement(driver, locator).isDisplayed();
 	}
 	
-	public boolean isElementDisplayed(WebDriver driver, String locator, String... dynamicLocator) {
+	// Element visible in DOM
+	// Element invisible in DOM
+	public boolean isElementDisplayedInDOM(WebDriver driver, String locator, String... dynamicLocator) {
 		return getWebElement(driver, castRestParameter(locator, dynamicLocator)).isDisplayed();
+	}
+	
+	public boolean isElementUndisplayed(WebDriver driver, String locator) {
+		setImplicitWait(driver, shortTimeOut);
+		List<WebElement> elements = getListWebElement(driver, locator);
+		setImplicitWait(driver, longTimeOut);
+		if (elements.size() == 0) {
+			System.out.println("Element not in DOM");
+			System.out.println("End time = " + new Date().toString());
+			return true;
+		} else if (elements.size() > 0 && !elements.get(0).isDisplayed()){
+			System.out.println("Element in DOM but not visible/ displayed");
+			System.out.println("End time = " + new Date().toString());
+			return true;		
+		}else {
+			System.out.println("Element in DOM and visible");
+			return false;
+		}
+
+	}
+	
+	public void setImplicitWait(WebDriver driver, long timeInSecond) {
+		// Khi set 1 lần nó sẽ apply từ đó trở đi cho đến hết Class testcase đó (findElement/findElements)
+		// Set lại thì nó gán lại
+		driver.manage().timeouts().implicitlyWait(timeInSecond, TimeUnit.SECONDS);
 	}
 	
 	public boolean isElementSelected(WebDriver driver, String locator) {
@@ -428,12 +460,24 @@ public class basePage {
 		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.visibilityOfElementLocated(getByLocator(castRestParameter(locator, dynamicLocator))));
 	}
 	
-	public void waitForElementInvisible(WebDriver driver, String locator) {
+	public void waitForElementInvisibleInDOM(WebDriver driver, String locator) {
 		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.invisibilityOfElementLocated(getByLocator(locator)));
 	}
 	
-	public void waitForElementInvisible(WebDriver driver, String locator, String... dynamicLocator) {
+	public void waitForElementInvisibleInDOM(WebDriver driver, String locator, String... dynamicLocator) {
 		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.invisibilityOfElementLocated(getByLocator(castRestParameter(locator, dynamicLocator))));
+	}
+	
+	public void waitForElementInvisibleNotInDOM(WebDriver driver, String locator) {
+		setImplicitWait(driver, shortTimeOut);
+		new WebDriverWait(driver, shortTimeOut).until(ExpectedConditions.invisibilityOfElementLocated(getByLocator(locator)));
+		setImplicitWait(driver, longTimeOut);
+	}
+	
+	public void waitForElementInvisibleNotInDOM(WebDriver driver, String locator, String... dynamicLocator) {
+		setImplicitWait(driver, shortTimeOut);
+		new WebDriverWait(driver, shortTimeOut).until(ExpectedConditions.invisibilityOfElementLocated(getByLocator(castRestParameter(locator, dynamicLocator))));
+		setImplicitWait(driver, longTimeOut);
 	}
 	
 	public void waitForElementClickable(WebDriver driver, String locator) {
@@ -472,8 +516,7 @@ public class basePage {
 		// Chuỗi sau khi dùng trim(); fullFileName = ".../uploadFiles/" + "apple.png" + "\n" + ".../uploadFiles/" + "lenovo.png" + "\n" + ".../uploadFiles/" + "microsoft.png"
 		getWebElement(driver, HomePageUIs.UPLOAD_FILE).sendKeys(fullFileName);
 	}
-	
-	
+
 	
 	public FooterContainerPageObjects getFooterContainerPage(WebDriver driver) {
 		return new FooterContainerPageObjects(driver);
