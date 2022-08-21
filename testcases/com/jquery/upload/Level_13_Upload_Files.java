@@ -41,7 +41,7 @@ public class Level_13_Upload_Files extends baseTest { // Dùng kế thừa sẽ 
 	
 	@Test
 	public void TC_02_Upload_multiple_files() {
-		homePageObjects.refreshToPage(driver);
+		homePageObjects.refreshCurrentPage(driver);
 		homePageObjects.uploadMultipleFiles(driver, appleFileName, lenovoFileName, samsungFileName, microsoftFileName);
 		
 		Assert.assertTrue(homePageObjects.isFileNameLoadedSuccess(appleFileName));

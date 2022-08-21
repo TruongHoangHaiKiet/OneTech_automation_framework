@@ -37,17 +37,17 @@ public class Level_12_Data_Table_Part_I extends baseTest { // Dùng kế thừa 
 		homePageObjects.enterToTextboxByHeaderName("Country","Argentina");
 		homePageObjects.sleepInSecond(3);
 		Assert.assertTrue(homePageObjects.isRowValuesDisplay("338282", "Argentina", "349238", "687522"));
-		homePageObjects.refreshToPage(driver);
+		homePageObjects.refreshCurrentPage(driver);
 		
 		homePageObjects.enterToTextboxByHeaderName("Total","553353");
 		homePageObjects.sleepInSecond(3);
 		Assert.assertTrue(homePageObjects.isRowValuesDisplay("276880", "Angola", "276472", "553353"));
-		homePageObjects.refreshToPage(driver);
+		homePageObjects.refreshCurrentPage(driver);
 		
 		homePageObjects.enterToTextboxByHeaderName("Females","12253515");
 		homePageObjects.sleepInSecond(3);
 		Assert.assertTrue(homePageObjects.isRowValuesDisplay("12253515", "AFRICA", "12599691", "24853148"));
-		homePageObjects.refreshToPage(driver);
+		homePageObjects.refreshCurrentPage(driver);
 		
 		
 	}
@@ -60,12 +60,12 @@ public class Level_12_Data_Table_Part_I extends baseTest { // Dùng kế thừa 
 		homePageObjects.clickOnActionIconByCountryName("Angola","remove");
 		homePageObjects.sleepInSecond(3);
 		
-		homePageObjects.refreshToPage(driver);
+		homePageObjects.refreshCurrentPage(driver);
 		
 		homePageObjects.clickOnActionIconByCountryName("AFRICA", "edit");
-		homePageObjects.refreshToPage(driver);
+		homePageObjects.refreshCurrentPage(driver);
 		homePageObjects.clickOnActionIconByCountryName("Algeria", "edit");
-		homePageObjects.refreshToPage(driver);
+		homePageObjects.refreshCurrentPage(driver);
 	}
 	
 	@Test
