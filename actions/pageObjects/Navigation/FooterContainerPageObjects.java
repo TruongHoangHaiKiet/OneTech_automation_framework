@@ -6,6 +6,7 @@ import commons.basePage;
 import pageObjects.user.AboutUsPageObjects;
 import pageObjects.user.MyAccountPageObjects;
 import pageObjects.user.SiteMapPageObjects;
+import pageObjects.user.UserLoginPageObjects;
 import pageUIs.navigation.FooterContainerPageUI;
 
 public class FooterContainerPageObjects extends basePage {
@@ -27,9 +28,15 @@ public class FooterContainerPageObjects extends basePage {
 		return PageGeneratorManager.getSiteMapPage(driver);
 	}
 	
-	public MyAccountPageObjects openMyAccountPage() {
+	public MyAccountPageObjects openMyAccountPageLogged() {
 		waitForElementClickable(driver, FooterContainerPageUI.MY_ACCOUNT_LINK);
 		clickToElement(driver,  FooterContainerPageUI.MY_ACCOUNT_LINK);
 		return PageGeneratorManager.getMyAccountPage(driver);
+	}
+	
+	public UserLoginPageObjects openMyAccountPageNotLogged() {
+		waitForElementClickable(driver, FooterContainerPageUI.MY_ACCOUNT_LINK);
+		clickToElement(driver,  FooterContainerPageUI.MY_ACCOUNT_LINK);
+		return PageGeneratorManager.getUserLoginPage(driver);
 	}
 }

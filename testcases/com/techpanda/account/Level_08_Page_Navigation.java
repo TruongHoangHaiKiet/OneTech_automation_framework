@@ -88,7 +88,7 @@ public class Level_08_Page_Navigation extends baseTest { // Dùng kế thừa s�
 		// Tất cả các Class kế thừa basePage thì đều gọi ra các hàm mà basePage chia sẻ ra dùng được
 		aboutUsPage = myApplicationPage.getFooterContainerPage(driver).openAboutUSPage();
 		siteMapPage = aboutUsPage.openSiteMapPage();
-		myAccountPage = siteMapPage.openMyAccountPage();
+		myAccountPage = siteMapPage.openMyAccountPageLogged();
 		aboutUsPage = myAccountPage.openAboutUSPage();
 	}
 	

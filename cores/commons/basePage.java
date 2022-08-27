@@ -558,6 +558,41 @@ public class basePage {
 		openPageUrl(driver, userUrl);
 		return PageGeneratorManager.getUserHomePage(driver);
 	}
+	
+	/** Common function for Web Component **/
+	public void inputToTextboxByID(WebDriver driver, String textboxID, String valueToInput) {
+		waitForElementVisible(driver, AdminBasePageUI.DYNAMIC_TEXTBOX_BY_ID, textboxID);
+		sendkeyToElement(driver,  AdminBasePageUI.DYNAMIC_TEXTBOX_BY_ID, valueToInput, textboxID);
+	}
+	
+	public void clickButtonByTitle(WebDriver driver, String titleValue) {
+		waitForElementClickable(driver,AdminBasePageUI.DYNAMIC_BUTTON_BY_TITLE, titleValue);
+		clickToElement(driver, AdminBasePageUI.DYNAMIC_BUTTON_BY_TITLE, titleValue);
+	}
+	
+	public String getFieldErrorMessageByID(WebDriver driver, String fieldID) {
+		waitForElementVisible(driver, AdminBasePageUI.DYNAMIC_FIELD_ERROR_MESSAGE_BY_ID, fieldID);
+		return getElementText(driver, AdminBasePageUI.DYNAMIC_FIELD_ERROR_MESSAGE_BY_ID, fieldID);
+	}
+	
+	public String getPageErrorMessage(WebDriver driver) {
+		waitForElementVisible(driver, AdminBasePageUI.PAGE_ERROR_MESSAGE);
+		return getElementText(driver, AdminBasePageUI.PAGE_ERROR_MESSAGE);
+	}
+	
+	public String getPageSuccessMessage(WebDriver driver, String pageID) {
+		waitForElementVisible(driver, AdminBasePageUI.PAGE_SUCCESS_MESSAGE);
+		return getElementText(driver, AdminBasePageUI.PAGE_SUCCESS_MESSAGE);
+	}
+	
+	public void selectDefaultDropdownByID(WebDriver driver, String dropdownID, String itemText) {
+		waitForElementClickable(driver, AdminBasePageUI.DYNAMIC_DROPDOWN_BY_ID, dropdownID);
+		selectItemInDefaultDropdown(driver,AdminBasePageUI.DYNAMIC_DROPDOWN_BY_ID, itemText, dropdownID);
+		
+	}
+
 }
+
+
 
 

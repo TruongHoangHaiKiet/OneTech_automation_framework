@@ -12,9 +12,7 @@
   <test name="Run on FIREFOX browser">
   	<parameter name="browser" value="firefox"/>
     <classes>
-      <class name="com.techpanda.cookie.Cookie_Login"/>
-      <class name="com.techpanda.cookie.Payment_01_Order_Product"/>
-      <class name="com.techpanda.cookie.Payment_02_Checkout"/>
+      <class name="com.techpanda.account.Level_19_Pattern_Object"/>
     </classes>
   </test> 
 
