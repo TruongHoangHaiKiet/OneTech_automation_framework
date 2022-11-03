@@ -16,6 +16,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
 import pageObjects.Navigation.FooterContainerPageObjects;
 import pageObjects.Navigation.PageGeneratorManager;
 import pageObjects.admin.AdminLoginPageObjects;
@@ -333,6 +334,13 @@ public class basePage {
 		}
 	}
 	
+	public void uncheckForCheckbox(WebDriver driver, String locator, String... dynamicLocator) {
+		WebElement element = getWebElement(driver, castRestParameter(locator, dynamicLocator));
+		if (element.isSelected()) {
+			element.click();
+		}
+	}
+	
 	// Element visible in DOM
 	// Element invisible in DOM
 	public boolean isElementDisplayedInDOM(WebDriver driver, String locator) {
@@ -348,6 +356,25 @@ public class basePage {
 	public boolean isElementUndisplayed(WebDriver driver, String locator) {
 		setImplicitWait(driver, shortTimeOut);
 		List<WebElement> elements = getListWebElement(driver, locator);
+		setImplicitWait(driver, longTimeOut);
+		if (elements.size() == 0) {
+			System.out.println("Element not in DOM");
+			System.out.println("End time = " + new Date().toString());
+			return true;
+		} else if (elements.size() > 0 && !elements.get(0).isDisplayed()){
+			System.out.println("Element in DOM but not visible/ displayed");
+			System.out.println("End time = " + new Date().toString());
+			return true;		
+		}else {
+			System.out.println("Element in DOM and visible");
+			return false;
+		}
+
+	}
+	
+	public boolean isElementUndisplayed(WebDriver driver, String locator, String... dynamicLocator) {
+		setImplicitWait(driver, shortTimeOut);
+		List<WebElement> elements = getListWebElement(driver, castRestParameter(locator, dynamicLocator));
 		setImplicitWait(driver, longTimeOut);
 		if (elements.size() == 0) {
 			System.out.println("Element not in DOM");
@@ -399,6 +426,11 @@ public class basePage {
 		action.moveToElement(getWebElement(driver, locator)).perform();
 	}
 	
+	public void hoverMouseToElement(WebDriver driver, String locator, String... dynamicLocator) {
+		Actions action = new Actions(driver);
+		action.moveToElement(getWebElement(driver, castRestParameter(locator, dynamicLocator))).perform();
+	}
+
 	public void rightClickToElement(WebDriver driver, String locator) {
 		Actions action = new Actions(driver);
 		action.contextClick(getWebElement(driver, locator)).perform();

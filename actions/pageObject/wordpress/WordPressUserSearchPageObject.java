@@ -4,10 +4,10 @@ import org.openqa.selenium.WebDriver;
 
 import commons.basePage;
 
-public class UserPostPageObject extends basePage {
+public class WordPressUserSearchPageObject extends basePage {
 	WebDriver driver;
 	
-	public UserPostPageObject(WebDriver driver) {
+	public WordPressUserSearchPageObject(WebDriver driver) {
 		this.driver = driver;
 	}
 }
