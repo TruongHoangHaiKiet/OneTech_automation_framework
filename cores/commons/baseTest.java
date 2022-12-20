@@ -2,12 +2,17 @@ package commons;
 
 import java.io.File;
 import java.util.Date;
+import java.util.List;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.logging.LogEntries;
+import org.openqa.selenium.logging.LogEntry;
 import org.testng.Assert;
 import org.testng.Reporter;
 import org.testng.annotations.BeforeSuite;
@@ -17,6 +22,7 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 public class baseTest {
 	private WebDriver driver;
 	protected final Log log;
+	String projectPath = GlobalConstants.PROJECT_PATH;
 	
 	public baseTest() {
 		log = LogFactory.getLog(getClass());
@@ -30,6 +36,12 @@ public class baseTest {
 		case FIREFOX:
 			driver = WebDriverManager.firefoxdriver().create();
 			break;
+		case FIREFOX_HEADLESS:
+			FirefoxOptions firefoxHeadOptions = new FirefoxOptions();
+			firefoxHeadOptions.addArguments("-headless");
+			firefoxHeadOptions.addArguments("window-size=1920x1080");
+			driver = WebDriverManager.firefoxdriver().capabilities(firefoxHeadOptions).create();
+			break;
 		case CHROME:
 			// Lastest browser driver version - create() auto download and initiate driver of browser
 			driver = WebDriverManager.chromedriver().create();
@@ -39,6 +51,12 @@ public class baseTest {
 			
 			// Base on: Browser version
 //			WebDriverManager.chromedriver().browserVersion("101.0.4951.67").setup();
+			break;
+		case CHROME_HEADLESS:
+			ChromeOptions chromeHeadOptions = new ChromeOptions();
+			chromeHeadOptions.addArguments("--headless");
+			chromeHeadOptions.addArguments("window-size=1920x1080");
+			driver = WebDriverManager.chromedriver().capabilities(chromeHeadOptions).create();
 			break;
 		case EDGE:
 			driver = WebDriverManager.edgedriver().create();
@@ -160,6 +178,17 @@ public class baseTest {
 		}
 	}
 
+	protected void showBrowserConsoleLogs() {
+		if (driver.toString().contains("chrome")||driver.toString().contains("edge")) {
+			LogEntries logs = driver.manage().logs().get("browser");
+			List<LogEntry> logList = logs.getAll();
+			for (LogEntry logging: logList) {
+				if (logging.getLevel().toString().toLowerCase().contains("error")) {
+					log.info("----------" + logging.getLevel().toString() + "----------\n" + logging.getMessage());
+				}
+			}
+		}
+	}
 }
 
 

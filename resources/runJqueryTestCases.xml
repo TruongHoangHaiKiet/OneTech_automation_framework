@@ -6,7 +6,7 @@
 	<parameter name="url" value="https://blueimp.github.io/jQuery-File-Upload/"/>
   	
   <test name="Run on CHROME browser">
-  	<parameter name="browser" value="firefox"/>
+  	<parameter name="browser" value="CHROME_HEADLESS"/>
     <classes>
       <class name="com.jquery.upload.Level_13_Upload_Files"/>
     </classes>

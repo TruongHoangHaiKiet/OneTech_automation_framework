@@ -15,6 +15,13 @@
       <class name="com.techpanda.account.Level_19_Pattern_Object"/>
     </classes>
   </test> 
+  
+  <!-- <test name="Run on CHROME browser">
+  	<parameter name="browser" value="chrome"/>
+    <classes>
+      <class name="com.techpanda.account.Level_19_Pattern_Object"/>
+    </classes>
+  </test>  -->
 
  
 </suite> 
