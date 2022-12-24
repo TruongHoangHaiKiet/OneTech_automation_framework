@@ -216,11 +216,21 @@ public class basePage {
 	}
 	
 	public void clickToElement(WebDriver driver, String locator) {
-		getWebElement(driver, locator).click();
+		if (driver.toString().contains("internet explorer")) {
+			clickToElementByJS(driver, locator);
+			sleepInSecond(4);
+		}else {
+			getWebElement(driver, locator).click();
+		}
 	}
 	
 	public void clickToElement(WebDriver driver, String locator, String... dynamicLocator) {
-		getWebElement(driver, castRestParameter(locator, dynamicLocator)).click();
+		if (driver.toString().contains("internet explorer")) {
+			clickToElementByJS(driver, locator, dynamicLocator);
+			sleepInSecond(4);
+		}else {
+			getWebElement(driver, castRestParameter(locator, dynamicLocator)).click();
+		}
 	}
 	
 	public void sendkeyToElement(WebDriver driver, String locator, String valueToInput) {
@@ -467,6 +477,10 @@ public class basePage {
 
 	public void clickToElementByJS(WebDriver driver, String locator) {
 		((JavascriptExecutor) driver).executeScript("arguments[0].click();", getWebElement(driver, locator));
+	}
+	
+	public void clickToElementByJS(WebDriver driver, String locator, String... dynamicLocator) {
+		((JavascriptExecutor) driver).executeScript("arguments[0].click();", getWebElement(driver, castRestParameter(locator, dynamicLocator)));
 	}
 
 	public void scrollToElementOnTop(WebDriver driver, String locator) {

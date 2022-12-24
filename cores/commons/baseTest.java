@@ -61,6 +61,9 @@ public class baseTest {
 		case EDGE:
 			driver = WebDriverManager.edgedriver().create();
 			break;
+		case IE:
+			driver = WebDriverManager.iedriver().arch32().create();
+			break;	
 		default:
 			throw new RuntimeException("Browser is not found");
 		}

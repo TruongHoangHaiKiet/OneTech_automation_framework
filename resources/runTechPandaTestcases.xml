@@ -10,7 +10,7 @@
   </listeners>
   
   <test name="Run on FIREFOX browser">
-  	<parameter name="browser" value="firefox"/>
+  	<parameter name="browser" value="ie"/>
     <classes>
       <class name="com.techpanda.account.Level_19_Pattern_Object"/>
     </classes>
