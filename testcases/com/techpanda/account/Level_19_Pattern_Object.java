@@ -6,6 +6,9 @@ import commons.baseTest;
 
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
+
+import static org.testng.Assert.assertTrue;
+
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
@@ -40,6 +43,7 @@ public class Level_19_Pattern_Object extends baseTest { // Dùng kế thừa s�
 		
 		emailAddress = "automationfc.vn@gmail.com";
 		password = "123123";
+		
 	  }
 
 	@Test
@@ -47,7 +51,6 @@ public class Level_19_Pattern_Object extends baseTest { // Dùng kế thừa s�
 		// Home Page > click My account > Login Page
 		log.info("Login_01: Navigate to login page");
 		loginPage = homePage.getFooterContainerPage(driver).openMyAccountPageNotLogged();
-		showBrowserConsoleLogs();
 		 
 		log.info("Login_01: Input 'Email' field with blank text");
 		loginPage.inputToTextboxByID(driver, "email", "");
@@ -57,7 +60,6 @@ public class Level_19_Pattern_Object extends baseTest { // Dùng kế thừa s�
 		
 		log.info("Login_01: Click login button");
 		loginPage.clickButtonByTitle(driver, "Login");
-		showBrowserConsoleLogs();
 		
 		log.info("Login_01: Verify error message with blank email");
 		Assert.assertEquals(loginPage.getFieldErrorMessageByID(driver, "advice-required-entry-email"), "This is a required field.");
@@ -66,7 +68,7 @@ public class Level_19_Pattern_Object extends baseTest { // Dùng kế thừa s�
 		Assert.assertEquals(loginPage.getFieldErrorMessageByID(driver, "advice-required-entry-pass"), "This is a required field.");
 	}
 
-//	@Test
+	@Test
 	public void TC_02_LoginWithInvalidEmail() {
 		// Home Page > click My account > Login Page
 		log.info("Login_02: Navigate to login page");
@@ -85,7 +87,7 @@ public class Level_19_Pattern_Object extends baseTest { // Dùng kế thừa s�
 		Assert.assertEquals(loginPage.getFieldErrorMessageByID(driver, "advice-validate-email-email"), "Please enter a valid email address. For example johndoe@domain.com.");
 	}
 
-//	@Test
+	@Test
 	public void TC_03_LoginWithIncorrectEmail() {
 		log.info("Login_03: Navigate to login page");
 		loginPage = homePage.getFooterContainerPage(driver).openMyAccountPageNotLogged();
@@ -97,7 +99,7 @@ public class Level_19_Pattern_Object extends baseTest { // Dùng kế thừa s�
 		Assert.assertEquals(loginPage.getPageErrorMessage(driver), "Invalid login or password.");
 	}
 
-//	@Test
+	@Test
 	public void TC_04_LoginWithInvalidPassword() {
 		log.info("Login_04: Navigate to login page");
 		loginPage = homePage.getFooterContainerPage(driver).openMyAccountPageNotLogged();
@@ -109,7 +111,7 @@ public class Level_19_Pattern_Object extends baseTest { // Dùng kế thừa s�
 		Assert.assertEquals(loginPage.getFieldErrorMessageByID(driver, "advice-validate-password-pass"), "Please enter 6 or more characters without leading or trailing spaces.");
 	}
 
-//	@Test
+	@Test
 	public void TC_05_LoginWithIncorrectPassword() {
 		log.info("Login_05: Navigate to login page");
 		loginPage = homePage.getFooterContainerPage(driver).openMyAccountPageNotLogged();
@@ -121,7 +123,7 @@ public class Level_19_Pattern_Object extends baseTest { // Dùng kế thừa s�
 		Assert.assertEquals(loginPage.getPageErrorMessage(driver), "Invalid login or password.");
 	}
 
-//	@Test
+	@Test
 	public void TC_06_LoginWithValidEmailAndPassword() {
 		log.info("Login_06: Navigate to login page");
 		loginPage = homePage.getFooterContainerPage(driver).openMyAccountPageNotLogged();
@@ -141,9 +143,9 @@ public class Level_19_Pattern_Object extends baseTest { // Dùng kế thừa s�
 	}
 	
 
-	@AfterClass
+	@AfterClass(alwaysRun = true)
 	public void afterClass() {
-		driver.quit();
+		closeBrowserDriver();
 	}
 
 }
