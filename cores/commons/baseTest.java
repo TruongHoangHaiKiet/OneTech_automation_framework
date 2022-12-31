@@ -219,7 +219,7 @@ public class baseTest {
 				browserDriverName = "safaridriver";
 			}
 
-			if (osName.contains("window")) {
+			if (osName.contains("Window")) {
 				cmd = "taskkill /F /FI \"IMAGENAME eq " + browserDriverName + "*\"";
 			} else {
 				cmd = "pkill " + browserDriverName;

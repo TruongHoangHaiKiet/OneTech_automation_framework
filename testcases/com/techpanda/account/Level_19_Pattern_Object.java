@@ -1,23 +1,18 @@
 package com.techpanda.account;
 
-import org.testng.annotations.Test;
-
-import commons.baseTest;
-
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.Parameters;
-
-import static org.testng.Assert.assertTrue;
-
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Parameters;
+import org.testng.annotations.Test;
 
+import commons.baseTest;
 import pageObjects.Navigation.PageGeneratorManager;
 import pageObjects.user.AccountInformationPageObjects;
+import pageObjects.user.MyDashboardPageObjects;
 import pageObjects.user.UserHomePageObjects;
 import pageObjects.user.UserLoginPageObjects;
-import pageObjects.user.MyDashboardPageObjects;
 
 public class Level_19_Pattern_Object extends baseTest { // Dùng kế thừa sẽ không cần thông qua object/ instance để call data nữa
 	// Khai báo = Declare

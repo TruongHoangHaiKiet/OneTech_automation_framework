@@ -514,6 +514,9 @@ public class basePage {
 	public void waitForElementVisible(WebDriver driver, String locator) {
 		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.visibilityOfElementLocated(getByLocator(locator)));
 	}
+	public void waitForAllElementVisible(WebDriver driver, String locator) {
+		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.visibilityOfAllElementsLocatedBy(getByLocator(locator)));
+	}
 	
 	public void waitForElementVisible(WebDriver driver, String locator, String... dynamicLocator) {
 		new WebDriverWait(driver, longTimeOut).until(ExpectedConditions.visibilityOfElementLocated(getByLocator(castRestParameter(locator, dynamicLocator))));
