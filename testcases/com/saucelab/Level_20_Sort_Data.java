@@ -43,7 +43,7 @@ public class Level_20_Sort_Data extends baseTest { // Dùng kế thừa sẽ kh�
 	}
 
 
-//	@Test
+	@Test
 	public void TC_02_Sort_Price() {
 		inventoryPage.selectSortDropdown("Price (low to high)");
 		inventoryPage.sleepInSecond(3);
