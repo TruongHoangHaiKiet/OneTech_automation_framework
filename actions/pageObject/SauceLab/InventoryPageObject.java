@@ -38,7 +38,7 @@ public class InventoryPageObject extends basePage {
 			System.out.println(name);
 		}
 		
-		//Sort
+		//Clone Text UI list to Text list will be sorted
 		List<String> productNameTextUISort = new ArrayList<String>(productNameTextUI);
 		
 		// Collection Sort
@@ -79,7 +79,7 @@ public class InventoryPageObject extends basePage {
 			System.out.println(name);
 		}
 		
-		//Sort
+		//Clone Text UI list to Text list will be sorted
 		List<String> productNameTextUISort = new ArrayList<String>(productNameTextUI);
 		
 		// Collection Sort
@@ -112,7 +112,7 @@ public class InventoryPageObject extends basePage {
 			System.out.println(name);
 		}
 		
-		//Sort
+		//Clone Text UI list to Text list will be sorted
 		List<Float> productPriceTextUISort = new ArrayList<Float>(productPriceTextUI);
 		
 		// Collection Sort
@@ -141,7 +141,7 @@ public class InventoryPageObject extends basePage {
 			System.out.println(name);
 		}
 		
-		//Sort
+		//Clone Text UI list to Text list will be sorted
 		List<Float> productPriceTextUISort = new ArrayList<Float>(productPriceTextUI);
 		
 		// Collection Sort
