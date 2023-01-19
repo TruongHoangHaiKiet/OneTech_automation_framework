@@ -10,18 +10,12 @@
   </listeners>
   
   <test name="Run on FIREFOX browser">
-  	<parameter name="browser" value="chrome"/>
+  	<parameter name="browser" value="firefox"/>
     <classes>
-      <class name="com.techpanda.account.Level_19_Pattern_Object"/>
+      <class name="com.techpanda.account.Level_21_Faker_Data"/>
     </classes>
   </test> 
   
-  <!-- <test name="Run on CHROME browser">
-  	<parameter name="browser" value="chrome"/>
-    <classes>
-      <class name="com.techpanda.account.Level_19_Pattern_Object"/>
-    </classes>
-  </test>  -->
 
  
 </suite> 

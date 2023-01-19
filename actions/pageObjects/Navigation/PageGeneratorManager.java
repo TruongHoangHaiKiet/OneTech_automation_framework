@@ -14,6 +14,7 @@ import pageObjects.user.MyProductReviewPageObjects;
 import pageObjects.user.SiteMapPageObjects;
 import pageObjects.user.UserHomePageObjects;
 import pageObjects.user.UserLoginPageObjects;
+import pageObjects.user.UserRegisterPageObject;
 
 public class PageGeneratorManager {
 	
@@ -23,6 +24,10 @@ public class PageGeneratorManager {
 	
 	public static UserLoginPageObjects getUserLoginPage (WebDriver driver) {
 		return new UserLoginPageObjects(driver);
+	}
+	
+	public static UserRegisterPageObject getUserRegisterPage (WebDriver driver) {
+		return new UserRegisterPageObject(driver);
 	}
 	
 	public static MyDashboardPageObjects getMyDashboardPage (WebDriver driver) {

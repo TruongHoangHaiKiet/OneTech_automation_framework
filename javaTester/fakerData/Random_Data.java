@@ -1,0 +1,50 @@
+package fakerData;
+
+import java.util.Calendar;
+import java.util.Random;
+
+public class Random_Data {
+
+	public static void main(String[] args) {
+		System.out.println(getRandomNumber());
+		System.out.println(getRandomNumber(100,1000));
+		System.out.println(getRandomEmail());
+		System.out.println(getRandomNumberByDateTime());
+		sleepInSecond(1);
+		System.out.println(getRandomNumberByDateTime());
+		sleepInSecond(1);
+		System.out.println(getRandomNumberByDateTime());
+		sleepInSecond(1);
+		System.out.println(getRandomNumberByDateTime());
+		sleepInSecond(1);
+	}
+
+	public static int getRandomNumber() {
+		int uLimit = 999;
+		int lLimit = 100;
+		Random rand = new Random();
+		return lLimit + rand.nextInt(uLimit - lLimit);
+	}
+
+	public static int getRandomNumber(int minimum, int maximum) {
+		Random rand = new Random();
+		return minimum + rand.nextInt(maximum - minimum);
+	}
+
+	public static String getRandomEmail() {
+		return "automation" + getRandomNumberByDateTime() + "@live.com";
+	}
+
+	// Get random number by date time minute second (no duplicate)
+	public static long getRandomNumberByDateTime() {
+		return Calendar.getInstance().getTimeInMillis() % 100000;
+	}
+	
+	public static void sleepInSecond(long timeout) {
+		try {
+			Thread.sleep(timeout*1000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+	}
+}

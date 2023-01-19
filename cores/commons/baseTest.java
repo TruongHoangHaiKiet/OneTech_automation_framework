@@ -109,7 +109,7 @@ public class baseTest {
 	
 	protected int getRandomNumber() {
 		Random rand = new Random();
-		return rand.nextInt(9999);
+		return rand.nextInt(999999);
 	}
 	
 	protected String getCurrentTime() {
