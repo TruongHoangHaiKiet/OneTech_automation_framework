@@ -29,6 +29,9 @@ public class GlobalConstants {
 	public static final String UPLOAD_PATH = PROJECT_PATH + File.separator + "uploadFiles" + File.separator;
 	public static final String DOWNLOAD_PATH = PROJECT_PATH + "/downloadFiles/";
 	
+	// Data test
+	public static final String DATA_PATH = PROJECT_PATH + File.separator + "testdata" + File.separator;
+	
 	// Retry Case failed
 	public static final int RETRY_NUMBER = 3;
 	
