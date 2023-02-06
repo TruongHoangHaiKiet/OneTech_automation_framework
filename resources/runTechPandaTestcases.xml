@@ -10,7 +10,7 @@
   </listeners>
   
   
-  <test name="Run on FIREFOX browser">
+  <test name="Run on firefox browser">
   	<parameter name="browser" value="firefox"/>
     <classes>
       <class name="com.techpanda.account.Level_25_Data_JSON"/>
