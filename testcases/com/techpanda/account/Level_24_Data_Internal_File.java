@@ -8,13 +8,13 @@ import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import commons.baseTest;
+import data.techpanda.Account;
 import pageObjects.Navigation.PageGeneratorManager;
 import pageObjects.user.AccountInformationPageObjects;
 import pageObjects.user.MyDashboardPageObjects;
 import pageObjects.user.UserHomePageObjects;
 import pageObjects.user.UserLoginPageObjects;
 import pageObjects.user.UserRegisterPageObject;
-import techpanda.Account;
 
 public class Level_24_Data_Internal_File extends baseTest { // Dùng kế thừa sẽ không cần thông qua object/ instance để call data nữa
 	// Khai báo = Declare

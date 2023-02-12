@@ -1,4 +1,4 @@
-package techpanda;
+package data.techpanda;
 
 import java.io.File;
 

@@ -1,4 +1,4 @@
-package techpanda;
+package data.techpanda;
 
 public class Account {
 	public static class Register{
