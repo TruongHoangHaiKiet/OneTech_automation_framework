@@ -11,7 +11,7 @@
   
   
   <test name="Run on FIREFOX browser">
-  	<parameter name="browser" value="firefox"/>
+  	<parameter name="browser" value="chrome"/>
     <classes>
       <class name="com.techpanda.account.Level_25_Data_JSON"/>
     </classes>
