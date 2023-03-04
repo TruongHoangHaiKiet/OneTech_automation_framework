@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/../../02-Selenium Webdriver/selenium-webdriver-testng/java-hybrid-framework-techpanda.iml" filepath="$PROJECT_DIR$/../../02-Selenium Webdriver/selenium-webdriver-testng/java-hybrid-framework-techpanda.iml" />
+      <module fileurl="file://$PROJECT_DIR$/java-hybrid-framework-techpanda.iml" filepath="$PROJECT_DIR$/java-hybrid-framework-techpanda.iml" />
     </modules>
   </component>
 </project>
