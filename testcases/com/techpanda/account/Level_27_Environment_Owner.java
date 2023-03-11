@@ -12,7 +12,6 @@ import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 import pageObjects.Navigation.PageGeneratorManager;
 import pageObjects.user.*;
-import utilities.PropertiesConfig;
 
 public class Level_27_Environment_Owner extends baseTest { // Dùng kế thừa sẽ không cần thông qua object/ instance để call data nữa
 	// Khai báo = Declare

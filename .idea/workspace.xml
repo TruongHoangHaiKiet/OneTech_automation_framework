@@ -4,8 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="dd9561dc-b635-4f14-9bb3-3dbdef4d65e4" name="Changes" comment="Done run multiple env by Java and Owner lib">
+    <list default="true" id="dd9561dc-b635-4f14-9bb3-3dbdef4d65e4" name="Changes" comment="Update Owner lib">
+      <change beforePath="$PROJECT_DIR$/.classpath" beforeDir="false" afterPath="$PROJECT_DIR$/.classpath" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/allure-json/cb9d9451-97c0-467d-90c3-f57043e22ff8-result.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cores/commons/baseTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/commons/baseTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/testcases/com/techpanda/account/Level_27_Environment_Owner.java" beforeDir="false" afterPath="$PROJECT_DIR$/testcases/com/techpanda/account/Level_27_Environment_Owner.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,18 +40,18 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "last_opened_file_path": "D:/Fullstack Selenium Java/03-Java Hybrid Framework/java-hybrid-framework-techpanda/libOwner/owner-1.0.10-sources.jar",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "preferences.general"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Fullstack Selenium Java/03-Java Hybrid Framework/java-hybrid-framework-techpanda/libOwner/owner-1.0.10-sources.jar&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.general&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="D:\Fullstack Selenium Java\03-Java Hybrid Framework\java-hybrid-framework-techpanda\libOwner" />
@@ -99,7 +103,14 @@
       <option name="project" value="LOCAL" />
       <updated>1678512834518</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Update Owner lib">
+      <created>1678513426868</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1678513426868</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -116,6 +127,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Update run TC xml" />
     <MESSAGE value="Done run multiple env by Java and Owner lib" />
-    <option name="LAST_COMMIT_MESSAGE" value="Done run multiple env by Java and Owner lib" />
+    <MESSAGE value="Update Owner lib" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update Owner lib" />
   </component>
 </project>
