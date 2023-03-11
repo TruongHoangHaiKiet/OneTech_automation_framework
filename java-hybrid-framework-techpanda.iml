@@ -579,5 +579,6 @@
         <SOURCES />
       </library>
     </orderEntry>
+    <orderEntry type="library" exported="" name="libOwner" level="project" />
   </component>
 </module>

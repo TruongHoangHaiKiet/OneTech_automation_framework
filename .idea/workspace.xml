@@ -1,21 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="dd9561dc-b635-4f14-9bb3-3dbdef4d65e4" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/java-hybrid-framework-techpanda.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+    <list default="true" id="dd9561dc-b635-4f14-9bb3-3dbdef4d65e4" name="Changes" comment="Update run TC xml">
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/libOwner.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cores/commons/Environment.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/environmentList/testing.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/libOwner/owner-1.0.10-sources.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/testcases/com/techpanda/account/Level_26_Environment_XML.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/testcases/com/techpanda/account/Level_27_Environment_Owner.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/allure-json/cb9d9451-97c0-467d-90c3-f57043e22ff8-result.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/cores/commons/EnvironmentList.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/commons/EnvironmentList.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cores/commons/GlobalConstants.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/commons/GlobalConstants.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cores/commons/baseTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/commons/baseTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cores/utilities/PropertiesConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/utilities/PropertiesConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/java-hybrid-framework-techpanda.iml" beforeDir="false" afterPath="$PROJECT_DIR$/java-hybrid-framework-techpanda.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/env-dev.properties" beforeDir="false" afterPath="$PROJECT_DIR$/environmentList/dev.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/env-staging.properties" beforeDir="false" afterPath="$PROJECT_DIR$/environmentList/live.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/env-test.properties" beforeDir="false" afterPath="$PROJECT_DIR$/environmentList/staging.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/runTechPandaTestcases.xml" beforeDir="false" afterPath="$PROJECT_DIR$/resources/runTechPandaTestcases.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/testcases/com/techpanda/account/Level_25_Data_JSON.java" beforeDir="false" afterPath="$PROJECT_DIR$/testcases/com/techpanda/account/Level_25_Data_JSON.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Interface" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/cores/commons/baseTest.java" root0="SKIP_INSPECTION" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
   <component name="ProjectId" id="2MGbNaK8gkbOCHY1hQ7MhhgXbn8" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -25,11 +58,24 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "last_opened_file_path": "D:/Fullstack Selenium Java/03-Java Hybrid Framework/java-hybrid-framework-techpanda/libOwner/owner-1.0.10-sources.jar",
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2"
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "preferences.general"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Fullstack Selenium Java\03-Java Hybrid Framework\java-hybrid-framework-techpanda\libOwner" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Fullstack Selenium Java\03-Java Hybrid Framework\java-hybrid-framework-techpanda\environmentList" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.techpanda.account" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="D:/Fullstack Selenium Java/03-Java Hybrid Framework/java-hybrid-framework-techpanda/resources/runTechPandaTestcases.xml" type="TestNG" temporary="true" nameIsGenerated="true">
       <module name="java-hybrid-framework-techpanda" />
@@ -56,6 +102,14 @@
       <option name="presentableId" value="Default" />
       <updated>1677396836564</updated>
     </task>
+    <task id="LOCAL-00001" summary="Update run TC xml">
+      <created>1677937943024</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1677937943024</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -68,5 +122,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Update run TC xml" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update run TC xml" />
   </component>
 </project>

@@ -10,11 +10,13 @@ public class GlobalConstants {
 
 	// App info user
 	public static final String DEV_USER_URL = "https://dev.techpanda.org/";
+	public static final String TESTING_USER_URL = "https://testing.techpanda.org/";
 	public static final String STAGING_USER_URL = "https://staging.techpanda.org/";
 	public static final String LIVE_USER_URL = "https://live.techpanda.org/";
 
 	// App info admin
 	public static final String DEV_ADMIN_URL = "http://dev.techpanda.org/index.php/backendlogin";
+	public static final String TESTING_ADMIN_URL = "http://testing.techpanda.org/index.php/backendlogin";
 	public static final String STAGING_ADMIN_URL = "http://staging.techpanda.org/index.php/backendlogin";
 	public static final String LIVE_ADMIN_URL = "http://live.techpanda.org/index.php/backendlogin";
 

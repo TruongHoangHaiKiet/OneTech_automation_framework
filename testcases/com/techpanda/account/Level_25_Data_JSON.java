@@ -15,6 +15,7 @@ import pageObjects.user.MyDashboardPageObjects;
 import pageObjects.user.UserHomePageObjects;
 import pageObjects.user.UserLoginPageObjects;
 import pageObjects.user.UserRegisterPageObject;
+import utilities.PropertiesConfig;
 
 public class Level_25_Data_JSON extends baseTest { // Dùng kế thừa sẽ không cần thông qua object/ instance để call data nữa
 	// Khai báo = Declare
@@ -29,11 +30,11 @@ public class Level_25_Data_JSON extends baseTest { // Dùng kế thừa sẽ kh�
 	
 	// Khai báo + Khởi tạo = Declare + Initial
 	String osName = System.getProperty("os.name");
-	
-	@Parameters("browser")
+	String url = PropertiesConfig.getProperties().getValue("UserURL");
+	@Parameters({"browser","server", "role"})
 	@BeforeClass
-	public void beforeClass(String browserName) {
-		driver = getBrowserDriver(browserName);
+	public void beforeClass(String browserName, String server, String role) {
+		driver = getBrowserDriver(browserName, server, role);
 		accountDataJson = AccountDataJson.getAccountData();
 		
 		// Khởi tạo HomePageObject để dùng
