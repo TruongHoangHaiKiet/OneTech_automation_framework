@@ -4,12 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="dd9561dc-b635-4f14-9bb3-3dbdef4d65e4" name="Changes" comment="Update Owner lib">
-      <change beforePath="$PROJECT_DIR$/.classpath" beforeDir="false" afterPath="$PROJECT_DIR$/.classpath" afterDir="false" />
+    <list default="true" id="dd9561dc-b635-4f14-9bb3-3dbdef4d65e4" name="Changes" comment="Update lib Owner">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/allure-json/cb9d9451-97c0-467d-90c3-f57043e22ff8-result.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/cores/commons/baseTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/commons/baseTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/testcases/com/techpanda/account/Level_27_Environment_Owner.java" beforeDir="false" afterPath="$PROJECT_DIR$/testcases/com/techpanda/account/Level_27_Environment_Owner.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -110,7 +107,21 @@
       <option name="project" value="LOCAL" />
       <updated>1678513426868</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Update level 27 TC">
+      <created>1678527393310</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1678527393310</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Update lib Owner">
+      <created>1678528553272</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1678528553272</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -128,6 +139,8 @@
     <MESSAGE value="Update run TC xml" />
     <MESSAGE value="Done run multiple env by Java and Owner lib" />
     <MESSAGE value="Update Owner lib" />
-    <option name="LAST_COMMIT_MESSAGE" value="Update Owner lib" />
+    <MESSAGE value="Update level 27 TC" />
+    <MESSAGE value="Update lib Owner" />
+    <option name="LAST_COMMIT_MESSAGE" value="Update lib Owner" />
   </component>
 </project>
