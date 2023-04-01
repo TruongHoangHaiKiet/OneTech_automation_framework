@@ -1,13 +1,12 @@
 package jdbcTest;
 
 import java.sql.Connection;
-import java.sql.Driver;
 import java.sql.DriverManager;
 
 public class MySQLConnUtils {
     public static Connection getMySQLConnection(){
         String hostname = "localhost";
-        String dbName = "kiet_automation_test";
+        String dbName = "kietthh_automation";
         String userName = "root";
         String passWord = "";
         return getMySQLConnection(hostname,dbName,userName,passWord);

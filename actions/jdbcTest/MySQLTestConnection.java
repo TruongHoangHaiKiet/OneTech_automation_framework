@@ -15,9 +15,10 @@ public class MySQLTestConnection {
         // Lấy ra đối tượng Connection kết nối vào database
         Connection conn = MySQLTestConnection.getMyConnection();
         System.out.println("Openned conection:" + conn);
+        // Tạo ra 1 đối tượng cho Statement
         Statement statement = conn.createStatement();
 
-        String sql = "Select Emp.Emp_Id, Emp.First_Name, Emp.Last_Name, Emp.Dept_Id from Employee Emp;";
+        String sql = "SELECT * FROM wp_users";
 
         // Thực thi câu lệnh SQL trả về đối tượng ResultSet
         ResultSet rs = statement.executeQuery(sql);
@@ -25,13 +26,13 @@ public class MySQLTestConnection {
         // Duyệt trên kết quả trả về
         while (rs.next()){
             // Di chuyển con trỏ xuống bản ghi kế tiếp
-            int empId = rs.getInt(1);
-            String empFirstName = rs.getString(2);
-            String empLastName = rs.getString("Last_Name");
+            int userID = rs.getInt(1);
+            String userLogin = rs.getString(2);
+            String userEmail = rs.getString("user_email");
             System.out.println("------------------------");
-            System.out.println("Emp ID: " + empId);
-            System.out.println("Emp FirstName: " + empFirstName);
-            System.out.println("Emp LastName: " + empLastName);
+            System.out.println("userID: " + userID);
+            System.out.println("userLogin: " + userLogin);
+            System.out.println("userEmail: " + userEmail);
         }
         // Đóng kết nối
         conn.close();
