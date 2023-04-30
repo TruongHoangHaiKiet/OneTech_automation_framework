@@ -46,4 +46,20 @@ public class GlobalConstants {
 	public static final String EXTENT_PATH = PROJECT_PATH + File.separator + "htmlExtent" + File.separator;
 	public static final String ALLURE_PATH = PROJECT_PATH + File.separator + "htmlAllure" + File.separator;
 
+	//BrowserStack Info
+	public static final String BROWSER_STACK_USERNAME = "kittrng_rzQbaZ";
+	public static final String BROWSER_STACK_AUTOMATE_KEY = "zoomM3y82qrhxNF43tpW";
+	public static final String BROWSER_STACK_URL = "https://" + BROWSER_STACK_USERNAME + ":" + BROWSER_STACK_AUTOMATE_KEY + "@hub-cloud.browserstack.com/wd/hub";
+
+	// SauceLab Info
+	public static final String SAUCE_LAB_USERNAME = "oauth-truongkiet0817-c5490";
+	public static final String SAUCE_LAB_AUTOMATE_KEY = "44b39c5b-d98c-4a43-a767-7cb9bdc46c66";
+	public static final String SAUCE_LAB_URL = "https://" + SAUCE_LAB_USERNAME + ":" + SAUCE_LAB_AUTOMATE_KEY + "@ondemand.eu-central-1.saucelabs.com:443/wd/hub";
+
+	// Lamda Test
+	public static final String LAMDA_TEST_USERNAME = "truongkiet0817";
+	public static final String LAMDA_TEST_AUTOMATE_KEY = "Oq0WwNeTZlS6EqkKOesf2MMlGCBpGlSBdKP3VmNcjmXQol87wK";
+	public static final String LAMDA_TEST_URL = "https://" + LAMDA_TEST_USERNAME + ":" + LAMDA_TEST_AUTOMATE_KEY + "@hub.lambdatest.com/wd/hub";
 }
+
+

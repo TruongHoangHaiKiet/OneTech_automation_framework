@@ -2,9 +2,9 @@ package commons;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Date;
-import java.util.List;
-import java.util.Random;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 import org.apache.commons.logging.Log;
@@ -14,6 +14,8 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.logging.LogEntries;
 import org.openqa.selenium.logging.LogEntry;
+import org.openqa.selenium.remote.DesiredCapabilities;
+import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.Assert;
 import org.testng.Reporter;
 import org.testng.annotations.BeforeSuite;
@@ -164,6 +166,117 @@ public class baseTest {
 		driver.get(getAppURLByRoleName(serverName, roleName));
 		return driver;
 	}
+	protected WebDriver getBrowserDriverBrowserStack(String browserName, String osName, String osVersion) {
+		DesiredCapabilities capability = new DesiredCapabilities();
+		capability.setCapability("os", osName);
+		capability.setCapability("os_version", osVersion);
+		capability.setCapability("browser", browserName);
+		capability.setCapability("browser_version", "latest");
+		capability.setCapability("browserstack.debug","true");
+		capability.setCapability("projectName", "TechPanda");
+		capability.setCapability("name","Run on " + osName + " and " + osVersion + " and " + browserName);
+
+		if (osName.contains("Windows")){
+			capability.setCapability("resolution", "1920x1080");
+		}else {
+			capability.setCapability("resolution", "1920x1080");
+		}
+
+		try {
+			driver = new RemoteWebDriver(new URL(GlobalConstants.BROWSER_STACK_URL), capability);
+		}catch (MalformedURLException e){
+			e.printStackTrace();
+		}
+
+		// Set thời gian chờ để tìm được element
+		driver.manage().timeouts().implicitlyWait(GlobalConstants.LONG_TIMEOUT, TimeUnit.SECONDS);
+		driver.manage().window().maximize();
+		driver.get(GlobalConstants.LIVE_USER_URL);
+		return driver;
+	}
+
+	protected WebDriver getBrowserDriverSauceLab(String browserName, String osName) {
+		DesiredCapabilities capability = new DesiredCapabilities();
+		capability.setCapability("platform", osName);
+		capability.setCapability("browserName", browserName);
+		capability.setCapability("browser_version", "latest");
+		capability.setCapability("name","Run on " + osName + " and " + browserName);
+
+		if (osName.contains("Windows")) {
+			Map<String, Object> sauceOptions = new HashMap<>();
+			sauceOptions.put("screenResolution", "1920x1080");
+			capability.setCapability("sauce:options", sauceOptions);
+		}else {
+			Map<String, Object> sauceOptions = new HashMap<>();
+			sauceOptions.put("screenResolution", "1920x1440");
+			capability.setCapability("sauce:options", sauceOptions);
+		}
+
+		try {
+			driver = new RemoteWebDriver(new URL(GlobalConstants.SAUCE_LAB_URL), capability);
+		}catch (MalformedURLException e){
+			e.printStackTrace();
+		}
+
+		// Set thời gian chờ để tìm được element
+		driver.manage().timeouts().implicitlyWait(GlobalConstants.LONG_TIMEOUT, TimeUnit.SECONDS);
+		driver.manage().window().maximize();
+		driver.get(GlobalConstants.LIVE_USER_URL);
+		return driver;
+	}
+
+	protected WebDriver getBrowserDriverCrossBrowser(String browserName, String osName) {
+		DesiredCapabilities capability = new DesiredCapabilities();
+		capability.setCapability("platform", osName);
+		capability.setCapability("browserName", browserName);
+		capability.setCapability("version", "latest");
+		capability.setCapability("name","Run on " + osName + " and " + browserName);
+
+		if (osName.contains("Windows")) {
+			capability.setCapability("screenResolution", "1920x1080");
+		}else {
+			capability.setCapability("screenResolution", "1920x1440");
+		}
+
+		try {
+			driver = new RemoteWebDriver(new URL(GlobalConstants.SAUCE_LAB_URL), capability);
+		}catch (MalformedURLException e){
+			e.printStackTrace();
+		}
+
+		// Set thời gian chờ để tìm được element
+		driver.manage().timeouts().implicitlyWait(GlobalConstants.LONG_TIMEOUT, TimeUnit.SECONDS);
+		driver.manage().window().maximize();
+		driver.get(GlobalConstants.LIVE_USER_URL);
+		return driver;
+	}
+	protected WebDriver getBrowserDriverLamdaTest(String browserName, String osName) {
+		DesiredCapabilities capability = new DesiredCapabilities();
+		capability.setCapability("platform", osName);
+		capability.setCapability("browserName", browserName);
+		capability.setCapability("version", "latest");
+		capability.setCapability("visual","true");
+		capability.setCapability("name","Run on " + osName + " and " + browserName);
+
+		if (osName.contains("Windows")) {
+			capability.setCapability("resolution", "1920x1080");
+		}else {
+			capability.setCapability("resolution", "1920x1080");
+		}
+
+		try {
+			driver = new RemoteWebDriver(new URL(GlobalConstants.LAMDA_TEST_URL), capability);
+		}catch (MalformedURLException e){
+			e.printStackTrace();
+		}
+
+		// Set thời gian chờ để tìm được element
+		driver.manage().timeouts().implicitlyWait(GlobalConstants.LONG_TIMEOUT, TimeUnit.SECONDS);
+		driver.manage().window().maximize();
+		driver.get(GlobalConstants.LIVE_USER_URL);
+		return driver;
+	}
+
 
 	private String getAppURLByRoleName(String serverName, String roleName ){
 		if (roleName.toUpperCase().equals("USER")){
