@@ -5,6 +5,7 @@ import java.lang.reflect.Method;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
@@ -38,13 +39,13 @@ public class Admin_01_Post extends baseTest { // Dùng kế thừa sẽ không c
 	String osName = System.getProperty("os.name");
 	String browserName, username, password;
 
-	@Parameters({ "browser", "userUrl", "adminUrl" })
+	@Parameters({ "envName", "browser", "serverName","osName", "osVersion", "userUrl", "adminUrl" })
 	@BeforeClass
-	public void beforeClass(String browserName, String userUrl, String adminUrl) {
+	public void beforeClass(@Optional("local") String envName, @Optional("chrome")String browserName, @Optional("live")String serverName, @Optional("Windows")String osName, @Optional("10")String osVersion, String userUrl, String adminUrl) {
 		this.userUrl = userUrl;
 		this.adminUrl = adminUrl;
 		this.browserName = browserName.toUpperCase();
-		driver = getBrowserDriver(browserName, adminUrl);
+		driver = getBrowserDriver(envName, browserName, adminUrl, osName, osVersion);
 		username = "kietthh@automation";
 		password = "kietthh@automation";
 

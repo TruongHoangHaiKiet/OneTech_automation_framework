@@ -4,6 +4,7 @@ import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
@@ -26,10 +27,10 @@ public class Payment_02_Checkout extends baseTest { // Dùng kế thừa sẽ kh
 	// Khai báo + Khởi tạo = Declare + Initial
 	String osName = System.getProperty("os.name");
   
-	@Parameters("browser")
+	@Parameters({"envName", "browser", "serverName","osName", "osVersion"})
 	@BeforeClass
-	public void beforeClass(String browserName) {
-		driver = getBrowserDriver(browserName);
+	public void beforeClass(@Optional("local") String envName, @Optional("chrome")String browserName, @Optional("live")String serverName, @Optional("Windows")String osName, @Optional("10")String osVersion) {
+		driver = getBrowserDriver(envName, browserName, serverName, osName, osVersion);
 		emailAddress = "afc" + getRandomNumber() + "@mail.vn";
 		
 		// Khởi tạo HomePageObject để dùng
@@ -63,9 +64,10 @@ public class Payment_02_Checkout extends baseTest { // Dùng kế thừa sẽ kh
 
 	
 
-	@AfterClass
-	public void afterClass() {
-		driver.quit();
+	@AfterClass(alwaysRun = true)
+	@Parameters({"envName"})
+	public void afterClass(String envName) {
+		closeBrowserDriver(envName);
 	}
 
 }

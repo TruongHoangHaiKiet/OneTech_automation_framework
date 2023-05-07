@@ -5,6 +5,7 @@ import org.testng.annotations.Test;
 import commons.baseTest;
 
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
@@ -28,10 +29,10 @@ public class Level_15_Logs_ReportNG extends baseTest { // Dùng kế thừa sẽ
 	// Khai báo + Khởi tạo = Declare + Initial
 	String osName = System.getProperty("os.name");
   
-	@Parameters("browser")
+	@Parameters({"envName", "browser", "serverName","osName", "osVersion"})
 	@BeforeClass
-	public void beforeClass(String browserName) {
-		driver = getBrowserDriver(browserName);
+	public void beforeClass(@Optional("local") String envName, @Optional("chrome")String browserName, @Optional("live")String serverName, @Optional("Windows")String osName, @Optional("10")String osVersion) {
+		driver = getBrowserDriver(envName, browserName, serverName, osName, osVersion);
 		emailAddress = "afc" + getRandomNumber() + "@mail.vn";
 		
 		// Khởi tạo HomePageObject để dùng

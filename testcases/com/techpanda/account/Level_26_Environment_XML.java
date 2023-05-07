@@ -6,6 +6,7 @@ import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 import pageObjects.Navigation.PageGeneratorManager;
@@ -26,10 +27,12 @@ public class Level_26_Environment_XML extends baseTest { // Dùng kế thừa s�
 	// Khai báo + Khởi tạo = Declare + Initial
 	String osName = System.getProperty("os.name");
 	String url = PropertiesConfig.getProperties().getValue("UserURL");
-	@Parameters({"browser","server", "role"})
+	
+	@Parameters({"envName", "browser", "serverName","osName", "osVersion"})
 	@BeforeClass
-	public void beforeClass(String browserName, String server, String role) {
-		driver = getBrowserDriver(browserName, server, role);
+	public void beforeClass(@Optional("local") String envName, @Optional("chrome")String browserName, @Optional("live")String serverName, @Optional("Windows")String osName, @Optional("10")String osVersion) {
+		accountDataJson = AccountDataJson.getAccountData();
+		driver = getBrowserDriver(envName, browserName, serverName, osName, osVersion);
 		accountDataJson = AccountDataJson.getAccountData();
 		
 		// Khởi tạo HomePageObject để dùng
@@ -156,8 +159,9 @@ public class Level_26_Environment_XML extends baseTest { // Dùng kế thừa s�
 	
 
 	@AfterClass(alwaysRun = true)
-	public void afterClass() {
-		closeBrowserDriver();
+	@Parameters({"envName"})
+	public void afterClass(String envName) {
+		closeBrowserDriver(envName);
 	}
 
 }

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<suite parallel="false" name="Tech Panda">
-    <parameter name="server" value="live"/>
+<suite name="Tech Panda">
+    <parameter name="envName" value="local"/>
+    <parameter name="serverName" value="live"/>
 
     <listeners>
         <listener class-name="commons.MethodListener"/>
@@ -11,10 +12,10 @@
     </listeners>
 
 
-    <test name="Run on FIREFOX browser">
+    <test name="Run on CHROME browser">
         <parameter name="browser" value="chrome"/>
         <classes>
-            <class name="com.techpanda.account.Level_27_Environment_Owner"/>
+            <class name="com.techpanda.cloud.Level_28_TechPanda_All"/>
         </classes>
     </test>
 

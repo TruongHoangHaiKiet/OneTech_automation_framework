@@ -7,6 +7,7 @@ import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 import pageObjects.Navigation.PageGeneratorManager;
@@ -26,11 +27,11 @@ public class Level_28_TechPanda_SauceLab extends baseTest { // Dùng kế thừa
 	// Khai báo + Khởi tạo = Declare + Initial
 	String osName = System.getProperty("os.name");
 	Environment env;
-	@Parameters({"browser","osName"})
+	@Parameters({"envName", "browser", "serverName","osName", "osVersion"})
 	@BeforeClass
-	public void beforeClass(String browserName, String osName) {
+	public void beforeClass(@Optional("local") String envName, @Optional("chrome")String browserName, @Optional("live")String serverName, @Optional("Windows")String osName, @Optional("10")String osVersion) {
 		accountDataJson = AccountDataJson.getAccountData();
-		driver = getBrowserDriverSauceLab(browserName, osName);
+		driver = getBrowserDriver(envName, browserName, serverName, osName, osVersion);
 		
 		// Khởi tạo HomePageObject để dùng
 		homePage = PageGeneratorManager.getUserHomePage(driver);
@@ -156,8 +157,9 @@ public class Level_28_TechPanda_SauceLab extends baseTest { // Dùng kế thừa
 	
 
 	@AfterClass(alwaysRun = true)
-	public void afterClass() {
-		closeBrowserDriver();
+	@Parameters({"envName"})
+	public void afterClass(String envName) {
+		closeBrowserDriver(envName);
 	}
 
 }

@@ -6,6 +6,7 @@ import commons.GlobalConstants;
 import commons.baseTest;
 
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import static org.testng.Assert.assertTrue;
 import org.openqa.selenium.WebDriver;
@@ -40,13 +41,13 @@ public class Level_11_Global_Constants extends baseTest { // Dùng kế thừa s
 	String osName = System.getProperty("os.name");
 	String emailAddress;
   
-	@Parameters({"browser"})
+	@Parameters({"envName", "browser", "serverName","osName", "osVersion"})
 	@BeforeClass
-	public void beforeClass(String browserName) {
+	public void beforeClass(@Optional("local") String envName, @Optional("chrome")String browserName, @Optional("live")String serverName, @Optional("Windows")String osName, @Optional("10")String osVersion) {
 		this.userUrl = GlobalConstants.LIVE_USER_URL;
 		this.adminUrl = GlobalConstants.LIVE_ADMIN_URL;
 		
-		driver = getBrowserDriver(browserName,userUrl) ;
+		driver = getBrowserDriver(envName, browserName, serverName, osName, osVersion) ;
 		emailAddress = "afc" + getRandomNumber() + "@mail.vn";
 		
 		// Khởi tạo HomePageObject để dùng

@@ -7,6 +7,7 @@ import pageObjects.Jquery.HomePageObjects;
 import pageObjects.Jquery.PageGeneratorManager;
 
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
@@ -21,10 +22,10 @@ public class Level_12_Data_Table_Part_I extends baseTest { // Dùng kế thừa 
 	String osName = System.getProperty("os.name");
 	String emailAddress;
   
-	@Parameters({"browser", "QuickGridUrl"})
+	@Parameters({"envName", "browser", "QuickGridUrl","osName", "osVersion"})
 	@BeforeClass
-	public void beforeClass(String browserName, String url) {
-		driver = getBrowserDriver(browserName, url);
+	public void beforeClass(@Optional("local") String envName, @Optional("chrome")String browserName, String url, @Optional("Windows")String osName, @Optional("10")String osVersion) {
+		driver = getBrowserDriver(envName, browserName, url, osName, osVersion);
 		homePageObjects = PageGeneratorManager.getHomePageObjects(driver);
 	 }
 	

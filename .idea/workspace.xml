@@ -4,16 +4,20 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="dd9561dc-b635-4f14-9bb3-3dbdef4d65e4" name="Changes" comment="update">
-      <change afterPath="$PROJECT_DIR$/resources/runTechPandaBrowserStack.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/runTechPandaLamdaTest.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/runTechPandaSauceLab.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/testcases/com/techpanda/cloud/Level_28_TechPanda_BrowserStack.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/testcases/com/techpanda/cloud/Level_28_TechPanda_LamdaTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/testcases/com/techpanda/cloud/Level_28_TechPanda_SauceLab.java" afterDir="false" />
+    <list default="true" id="dd9561dc-b635-4f14-9bb3-3dbdef4d65e4" name="Changes" comment="Done run on Browser stack, Sauce lab, lamda test">
+      <change afterPath="$PROJECT_DIR$/cores/factoryEnvironment/BrowserStackFactory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cores/factoryEnvironment/LamdaTestFactory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cores/factoryEnvironment/LocalFactory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cores/factoryEnvironment/SauceLabFactory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/testcases/com/techpanda/cloud/Level_28_TechPanda_All.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cores/commons/GlobalConstants.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/commons/GlobalConstants.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cores/commons/BrowserList.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/factoryEnvironment/BrowserList.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cores/commons/EnvironmentList.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/commons/EnvironmentList.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/cores/commons/baseTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/commons/baseTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cores/factoryEnvironment/environmentList.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/runTechPandaBrowserStack.xml" beforeDir="false" afterPath="$PROJECT_DIR$/resources/runTechPandaBrowserStack.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/runTechPandaTestcases.xml" beforeDir="false" afterPath="$PROJECT_DIR$/resources/runTechPandaTestcases.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/testcases/com/techpanda/cloud/Level_28_TechPanda_LamdaTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/testcases/com/techpanda/cloud/Level_28_TechPanda_LamdaTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -74,7 +78,7 @@
       <recent name="com.techpanda.account" />
     </key>
   </component>
-  <component name="RunManager" selected="TestNG.D:/Fullstack Selenium Java/03-Java Hybrid Framework/java-hybrid-framework-techpanda/resources/runTechPandaLamdaTest.xml">
+  <component name="RunManager" selected="TestNG.D:/Fullstack Selenium Java/03-Java Hybrid Framework/java-hybrid-framework-techpanda/resources/runTechPandaTestcases.xml">
     <configuration name="SQLServerJTDSTestConnection" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="jdbcTest.SQLServerJTDSTestConnection" />
       <module name="java-hybrid-framework-techpanda" />
@@ -130,10 +134,10 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="TestNG.D:/Fullstack Selenium Java/03-Java Hybrid Framework/java-hybrid-framework-techpanda/resources/runTechPandaTestcases.xml" />
         <item itemvalue="TestNG.D:/Fullstack Selenium Java/03-Java Hybrid Framework/java-hybrid-framework-techpanda/resources/runTechPandaLamdaTest.xml" />
         <item itemvalue="TestNG.D:/Fullstack Selenium Java/03-Java Hybrid Framework/java-hybrid-framework-techpanda/resources/runTechPandaSauceLab.xml" />
         <item itemvalue="TestNG.D:/Fullstack Selenium Java/03-Java Hybrid Framework/java-hybrid-framework-techpanda/resources/runTechPandaBrowserStack.xml" />
-        <item itemvalue="TestNG.D:/Fullstack Selenium Java/03-Java Hybrid Framework/java-hybrid-framework-techpanda/resources/runTechPandaTestcases.xml" />
         <item itemvalue="Application.SQLServerJTDSTestConnection" />
       </list>
     </recent_temporary>
@@ -189,7 +193,14 @@
       <option name="project" value="LOCAL" />
       <updated>1678635543929</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="Done run on Browser stack, Sauce lab, lamda test">
+      <created>1682853329654</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1682853329654</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -210,6 +221,7 @@
     <MESSAGE value="Update level 27 TC" />
     <MESSAGE value="Update lib Owner" />
     <MESSAGE value="update workspace" />
-    <option name="LAST_COMMIT_MESSAGE" value="update workspace" />
+    <MESSAGE value="Done run on Browser stack, Sauce lab, lamda test" />
+    <option name="LAST_COMMIT_MESSAGE" value="Done run on Browser stack, Sauce lab, lamda test" />
   </component>
 </project>

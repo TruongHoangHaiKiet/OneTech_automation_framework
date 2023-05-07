@@ -5,6 +5,7 @@ import org.testng.annotations.Test;
 import commons.baseTest;
 
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import static org.testng.Assert.assertTrue;
 import org.openqa.selenium.WebDriver;
@@ -39,13 +40,13 @@ public class Level_09_Switch_Roles extends baseTest { // Dùng kế thừa sẽ 
 	String osName = System.getProperty("os.name");
 	String emailAddress;
   
-	@Parameters({"browser", "userUrl", "adminUrl"})
+	@Parameters({"envName", "browser","osName", "osVersion", "userUrl", "adminUrl"})
 	@BeforeClass
-	public void beforeClass(String browserName, String userUrl, String adminUrl) {
+	public void beforeClass(@Optional("local") String envName, @Optional("chrome")String browserName, @Optional("live")String serverName, @Optional("Windows")String osName, @Optional("10")String osVersion, String userUrl, String adminUrl) {
 		this.userUrl = userUrl;
 		this.adminUrl = adminUrl;
 		
-		driver = getBrowserDriver(browserName,userUrl) ;
+		driver = getBrowserDriver(envName, browserName, userUrl, osName, osVersion) ;
 		emailAddress = "afc" + getRandomNumber() + "@mail.vn";
 		
 		// Khởi tạo HomePageObject để dùng

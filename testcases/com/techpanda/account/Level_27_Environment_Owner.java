@@ -8,6 +8,7 @@ import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 import pageObjects.Navigation.PageGeneratorManager;
@@ -27,13 +28,12 @@ public class Level_27_Environment_Owner extends baseTest { // Dùng kế thừa 
 	// Khai báo + Khởi tạo = Declare + Initial
 	String osName = System.getProperty("os.name");
 	Environment env;
-	@Parameters({"browser","server"})
+	@Parameters({"envName", "browser", "serverName","osName", "osVersion"})
 	@BeforeClass
-	public void beforeClass(String browserName, String serverName) {
+	public void beforeClass(@Optional("local") String envName, @Optional("chrome")String browserName, @Optional("live")String serverName, @Optional("Windows")String osName, @Optional("10")String osVersion) {
 		accountDataJson = AccountDataJson.getAccountData();
-		ConfigFactory.setProperty("server", serverName.toLowerCase());
+		driver = getBrowserDriver(envName, browserName, env.getUserURL(), osName, osVersion);
 		env = ConfigFactory.create(Environment.class);
-		driver = getBrowserDriver(browserName, env.getUserURL());
 		
 		// Khởi tạo HomePageObject để dùng
 		homePage = PageGeneratorManager.getUserHomePage(driver);
@@ -159,8 +159,9 @@ public class Level_27_Environment_Owner extends baseTest { // Dùng kế thừa 
 	
 
 	@AfterClass(alwaysRun = true)
-	public void afterClass() {
-		closeBrowserDriver();
+	@Parameters({"envName"})
+	public void afterClass(String envName) {
+		closeBrowserDriver(envName);
 	}
 
 }

@@ -4,6 +4,7 @@ import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
@@ -21,10 +22,10 @@ public class Level_20_Sort_Data extends baseTest { // Dùng kế thừa sẽ kh�
 	// Khai báo + Khởi tạo = Declare + Initial
 	String osName = System.getProperty("os.name");
   
-	@Parameters({"browser", "url"})
+	@Parameters({"envName", "browser", "serverName","osName", "osVersion"})
 	@BeforeClass
-	public void beforeClass(String browserName, String webUrl) {
-		driver = getBrowserDriver(browserName, webUrl);
+	public void beforeClass(@Optional("local") String envName, @Optional("chrome")String browserName, @Optional("live")String serverName, @Optional("Windows")String osName, @Optional("10")String osVersion) {
+		driver = getBrowserDriver(envName, browserName, serverName, osName, osVersion);
 		loginPage = PageGeneratorManager.getLoginPage(driver);
 		loginPage.enterToUsernameTextbox("standard_user");
 		loginPage.enterToPasswordTextbox("secret_sauce");
@@ -60,8 +61,9 @@ public class Level_20_Sort_Data extends baseTest { // Dùng kế thừa sẽ kh�
 	
 
 	@AfterClass(alwaysRun = true)
-	public void afterClass() {
-		closeBrowserDriver();
+	@Parameters({"envName"})
+	public void afterClass(String envName) {
+		closeBrowserDriver(envName);
 	}
 
 }

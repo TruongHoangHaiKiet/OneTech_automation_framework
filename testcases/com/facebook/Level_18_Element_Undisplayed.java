@@ -4,6 +4,7 @@ import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
@@ -20,10 +21,10 @@ public class Level_18_Element_Undisplayed extends baseTest { // Dùng kế thừ
 	String emailAddress;
 	LoginPageObjects loginPage;
   
-	@Parameters({"browser", "url"})
+	@Parameters({"envName", "browser", "url","osName", "osVersion"})
 	@BeforeClass
-	public void beforeClass(String browserName, String url) {
-		driver = getBrowserDriver(browserName, url);
+	public void beforeClass(@Optional("local") String envName, @Optional("chrome")String browserName, String url, @Optional("Windows")String osName, @Optional("10")String osVersion) {
+		driver = getBrowserDriver(envName, browserName, url, osName, osVersion);
 		loginPage = PageGeneratorManager.getLoginPageObjects(driver);
 	  }
 

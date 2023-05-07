@@ -6,6 +6,7 @@ import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
@@ -31,11 +32,11 @@ public class Level_16_Extent_Report extends baseTest { // Dùng kế thừa sẽ
 	// Khai báo + Khởi tạo = Declare + Initial
 	String osName = System.getProperty("os.name");
   
-	@Parameters("browser")
+	@Parameters({"envName", "browser", "serverName","osName", "osVersion"})
 	@BeforeClass
-	public void beforeClass(String browserName) {
+	public void beforeClass(@Optional("local") String envName, @Optional("chrome")String browserName, @Optional("live")String serverName, @Optional("Windows")String osName, @Optional("10")String osVersion) {
 		this.browserName = browserName.toUpperCase();
-		driver = getBrowserDriver(browserName);
+		driver = getBrowserDriver(envName, browserName, serverName, osName, osVersion);
 		emailAddress = "afc" + getRandomNumber() + "@mail.vn";
 		
 		// Khởi tạo HomePageObject để dùng

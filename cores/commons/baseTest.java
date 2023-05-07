@@ -7,6 +7,7 @@ import java.net.URL;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
+import factoryEnvironment.*;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.openqa.selenium.WebDriver;
@@ -32,97 +33,35 @@ public class baseTest {
 	}
 	
 	
-	protected WebDriver getBrowserDriver(String browserName) {
-		BrowserList browserList = BrowserList.valueOf(browserName.toUpperCase());
-		
-		switch (browserList) {
-		case FIREFOX:
-			driver = WebDriverManager.firefoxdriver().create();
-			break;
-		case FIREFOX_HEADLESS:
-			FirefoxOptions firefoxHeadOptions = new FirefoxOptions();
-			firefoxHeadOptions.addArguments("-headless");
-			firefoxHeadOptions.addArguments("window-size=1920x1080");
-			driver = WebDriverManager.firefoxdriver().capabilities(firefoxHeadOptions).create();
-			break;
-		case CHROME:
-			// Lastest browser driver version - create() auto download and initiate driver of browser
-			driver = WebDriverManager.chromedriver().create();
-			
-			// Specific Browser driver version = browser version
-//			WebDriverManager.chromedriver().driverVersion("101.0.4951.67").setup();
-			
-			// Base on: Browser version
-//			WebDriverManager.chromedriver().browserVersion("101.0.4951.67").setup();
-			break;
-		case CHROME_HEADLESS:
-			ChromeOptions chromeHeadOptions = new ChromeOptions();
-			chromeHeadOptions.addArguments("--headless");
-			chromeHeadOptions.addArguments("window-size=1920x1080");
-			driver = WebDriverManager.chromedriver().capabilities(chromeHeadOptions).create();
-			break;
-		case EDGE:
-			driver = WebDriverManager.edgedriver().create();
-			break;
-		case IE:
-			driver = WebDriverManager.iedriver().arch32().create();
-			break;	
-		default:
-			throw new RuntimeException("Browser name is not found");
-		}
-		
-		// Set thời gian chờ để tìm được element
-		driver.manage().timeouts().implicitlyWait(GlobalConstants.LONG_TIMEOUT, TimeUnit.SECONDS);
-		driver.manage().window().maximize();
-		driver.get(GlobalConstants.LIVE_USER_URL);
-		return driver;
-	}
-
-	protected WebDriver getBrowserDriver(String browserName, String appURL) {
-		BrowserList browserList = BrowserList.valueOf(browserName.toUpperCase());
-		switch (browserList) {
-			case FIREFOX:
-				driver = WebDriverManager.firefoxdriver().create();
+	protected WebDriver getBrowserDriver(String envName, String browserName,String serverName, String osName, String osVersion) {
+		switch (envName.toLowerCase()){
+			case "local":
+				driver = new LocalFactory(browserName).createDriver();
 				break;
-			case FIREFOX_HEADLESS:
-				FirefoxOptions firefoxHeadOptions = new FirefoxOptions();
-				firefoxHeadOptions.addArguments("-headless");
-				firefoxHeadOptions.addArguments("window-size=1920x1080");
-				driver = WebDriverManager.firefoxdriver().capabilities(firefoxHeadOptions).create();
+			case "grid":
+				driver = new LocalFactory(browserName).createDriver();
 				break;
-			case CHROME:
-				// Lastest browser driver version - create() auto download and initiate driver of browser
-				driver = WebDriverManager.chromedriver().create();
-
-				// Specific Browser driver version = browser version
-//			WebDriverManager.chromedriver().driverVersion("101.0.4951.67").setup();
-
-				// Base on: Browser version
-//			WebDriverManager.chromedriver().browserVersion("101.0.4951.67").setup();
+			case "browserstack":
+				driver = new BrowserStackFactory(browserName, osName, osVersion).createDriver();
 				break;
-			case CHROME_HEADLESS:
-				ChromeOptions chromeHeadOptions = new ChromeOptions();
-				chromeHeadOptions.addArguments("--headless");
-				chromeHeadOptions.addArguments("window-size=1920x1080");
-				driver = WebDriverManager.chromedriver().capabilities(chromeHeadOptions).create();
+			case "saucelab":
+				driver = new SauceLabFactory(browserName, osName).createDriver();
 				break;
-			case EDGE:
-				driver = WebDriverManager.edgedriver().create();
-				break;
-			case IE:
-				driver = WebDriverManager.iedriver().arch32().create();
+			case "lamdatest":
+				driver = new LamdaTestFactory(browserName, osName).createDriver();
 				break;
 			default:
-				throw new RuntimeException("Browser name is not found");
+				driver = new LocalFactory(browserName).createDriver();
+				break;
 		}
-
 		// Set thời gian chờ để tìm được element
 		driver.manage().timeouts().implicitlyWait(GlobalConstants.LONG_TIMEOUT, TimeUnit.SECONDS);
 		driver.manage().window().maximize();
-		driver.get(appURL);
+		driver.get(getUserAppURLByServerName(serverName));
 		return driver;
 	}
-	protected WebDriver getBrowserDriver(String browserName, String serverName, String roleName) {
+
+	protected WebDriver getBrowserDriverByRoleName(String browserName, String serverName, String roleName) {
 		BrowserList browserList = BrowserList.valueOf(browserName.toUpperCase());
 		switch (browserList) {
 			case FIREFOX:
@@ -166,64 +105,6 @@ public class baseTest {
 		driver.get(getAppURLByRoleName(serverName, roleName));
 		return driver;
 	}
-	protected WebDriver getBrowserDriverBrowserStack(String browserName, String osName, String osVersion) {
-		DesiredCapabilities capability = new DesiredCapabilities();
-		capability.setCapability("os", osName);
-		capability.setCapability("os_version", osVersion);
-		capability.setCapability("browser", browserName);
-		capability.setCapability("browser_version", "latest");
-		capability.setCapability("browserstack.debug","true");
-		capability.setCapability("projectName", "TechPanda");
-		capability.setCapability("name","Run on " + osName + " and " + osVersion + " and " + browserName);
-
-		if (osName.contains("Windows")){
-			capability.setCapability("resolution", "1920x1080");
-		}else {
-			capability.setCapability("resolution", "1920x1080");
-		}
-
-		try {
-			driver = new RemoteWebDriver(new URL(GlobalConstants.BROWSER_STACK_URL), capability);
-		}catch (MalformedURLException e){
-			e.printStackTrace();
-		}
-
-		// Set thời gian chờ để tìm được element
-		driver.manage().timeouts().implicitlyWait(GlobalConstants.LONG_TIMEOUT, TimeUnit.SECONDS);
-		driver.manage().window().maximize();
-		driver.get(GlobalConstants.LIVE_USER_URL);
-		return driver;
-	}
-
-	protected WebDriver getBrowserDriverSauceLab(String browserName, String osName) {
-		DesiredCapabilities capability = new DesiredCapabilities();
-		capability.setCapability("platform", osName);
-		capability.setCapability("browserName", browserName);
-		capability.setCapability("browser_version", "latest");
-		capability.setCapability("name","Run on " + osName + " and " + browserName);
-
-		if (osName.contains("Windows")) {
-			Map<String, Object> sauceOptions = new HashMap<>();
-			sauceOptions.put("screenResolution", "1920x1080");
-			capability.setCapability("sauce:options", sauceOptions);
-		}else {
-			Map<String, Object> sauceOptions = new HashMap<>();
-			sauceOptions.put("screenResolution", "1920x1440");
-			capability.setCapability("sauce:options", sauceOptions);
-		}
-
-		try {
-			driver = new RemoteWebDriver(new URL(GlobalConstants.SAUCE_LAB_URL), capability);
-		}catch (MalformedURLException e){
-			e.printStackTrace();
-		}
-
-		// Set thời gian chờ để tìm được element
-		driver.manage().timeouts().implicitlyWait(GlobalConstants.LONG_TIMEOUT, TimeUnit.SECONDS);
-		driver.manage().window().maximize();
-		driver.get(GlobalConstants.LIVE_USER_URL);
-		return driver;
-	}
 
 	protected WebDriver getBrowserDriverCrossBrowser(String browserName, String osName) {
 		DesiredCapabilities capability = new DesiredCapabilities();
@@ -250,33 +131,6 @@ public class baseTest {
 		driver.get(GlobalConstants.LIVE_USER_URL);
 		return driver;
 	}
-	protected WebDriver getBrowserDriverLamdaTest(String browserName, String osName) {
-		DesiredCapabilities capability = new DesiredCapabilities();
-		capability.setCapability("platform", osName);
-		capability.setCapability("browserName", browserName);
-		capability.setCapability("version", "latest");
-		capability.setCapability("visual","true");
-		capability.setCapability("name","Run on " + osName + " and " + browserName);
-
-		if (osName.contains("Windows")) {
-			capability.setCapability("resolution", "1920x1080");
-		}else {
-			capability.setCapability("resolution", "1920x1080");
-		}
-
-		try {
-			driver = new RemoteWebDriver(new URL(GlobalConstants.LAMDA_TEST_URL), capability);
-		}catch (MalformedURLException e){
-			e.printStackTrace();
-		}
-
-		// Set thời gian chờ để tìm được element
-		driver.manage().timeouts().implicitlyWait(GlobalConstants.LONG_TIMEOUT, TimeUnit.SECONDS);
-		driver.manage().window().maximize();
-		driver.get(GlobalConstants.LIVE_USER_URL);
-		return driver;
-	}
-
 
 	private String getAppURLByRoleName(String serverName, String roleName ){
 		if (roleName.toUpperCase().equals("USER")){
@@ -406,52 +260,56 @@ public class baseTest {
 		}
 	}
 
-	protected void closeBrowserDriver() {
-		String cmd = null;
-		try {
-			String osName = GlobalConstants.OS_NAME;
-			log.info("OS name = " + osName);
-
-			String driverInstanceName = driver.toString().toLowerCase();
-			log.info("Driver instance name = " + driverInstanceName);
-
-			String browserDriverName = null;
-
-			if (driverInstanceName.contains("chrome")) {
-				browserDriverName = "chromedriver";
-			} else if (driverInstanceName.contains("internetexplorer")) {
-				browserDriverName = "IEDriverServer";
-			} else if (driverInstanceName.contains("firefox")) {
-				browserDriverName = "geckodriver";
-			} else if (driverInstanceName.contains("edge")) {
-				browserDriverName = "msedgedriver";
-			} else if (driverInstanceName.contains("opera")) {
-				browserDriverName = "operadriver";
-			} else {
-				browserDriverName = "safaridriver";
-			}
-
-			if (osName.contains("Window")) {
-				cmd = "taskkill /F /FI \"IMAGENAME eq " + browserDriverName + "*\"";
-			} else {
-				cmd = "pkill " + browserDriverName;
-			}
-
-			if (driver != null) {
-				driver.manage().deleteAllCookies();
-				driver.quit();
-			}
-		} catch (Exception e) {
-			log.info(e.getMessage());
-		} finally {
+	protected void closeBrowserDriver(String envName) {
+		if (envName.equals("local") || envName.equals("grid")){
+			String cmd = null;
 			try {
-				Process process = Runtime.getRuntime().exec(cmd);
-				process.waitFor();
-			} catch (IOException e) {
-				e.printStackTrace();
-			} catch (InterruptedException e) {
-				e.printStackTrace();
+				String osName = GlobalConstants.OS_NAME;
+				log.info("OS name = " + osName);
+
+				String driverInstanceName = driver.toString().toLowerCase();
+				log.info("Driver instance name = " + driverInstanceName);
+
+				String browserDriverName = null;
+
+				if (driverInstanceName.contains("chrome")) {
+					browserDriverName = "chromedriver";
+				} else if (driverInstanceName.contains("internetexplorer")) {
+					browserDriverName = "IEDriverServer";
+				} else if (driverInstanceName.contains("firefox")) {
+					browserDriverName = "geckodriver";
+				} else if (driverInstanceName.contains("edge")) {
+					browserDriverName = "msedgedriver";
+				} else if (driverInstanceName.contains("opera")) {
+					browserDriverName = "operadriver";
+				} else {
+					browserDriverName = "safaridriver";
+				}
+
+				if (osName.contains("Window")) {
+					cmd = "taskkill /F /FI \"IMAGENAME eq " + browserDriverName + "*\"";
+				} else {
+					cmd = "pkill " + browserDriverName;
+				}
+
+				if (driver != null) {
+					driver.manage().deleteAllCookies();
+					driver.quit();
+				}
+			} catch (Exception e) {
+				log.info(e.getMessage());
+			} finally {
+				try {
+					Process process = Runtime.getRuntime().exec(cmd);
+					process.waitFor();
+				} catch (IOException e) {
+					e.printStackTrace();
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
 			}
+		}else {
+			driver.quit();
 		}
 	}
 }

@@ -4,6 +4,7 @@ import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
@@ -31,10 +32,10 @@ public class Level_25_Data_JSON extends baseTest { // Dùng kế thừa sẽ kh�
 	// Khai báo + Khởi tạo = Declare + Initial
 	String osName = System.getProperty("os.name");
 	String url = PropertiesConfig.getProperties().getValue("UserURL");
-	@Parameters({"browser","server", "role"})
+	@Parameters({"browser", "serverName","role"})
 	@BeforeClass
-	public void beforeClass(String browserName, String server, String role) {
-		driver = getBrowserDriver(browserName, server, role);
+	public void beforeClass(@Optional("chrome")String browserName, @Optional("live")String serverName, @Optional("user")String role) {
+		driver = getBrowserDriverByRoleName(browserName, serverName, role);
 		accountDataJson = AccountDataJson.getAccountData();
 		
 		// Khởi tạo HomePageObject để dùng
@@ -161,8 +162,9 @@ public class Level_25_Data_JSON extends baseTest { // Dùng kế thừa sẽ kh�
 	
 
 	@AfterClass(alwaysRun = true)
-	public void afterClass() {
-		closeBrowserDriver();
+	@Parameters({"envName"})
+	public void afterClass(String envName) {
+		closeBrowserDriver(envName);
 	}
 
 }

@@ -5,7 +5,8 @@ import java.util.Set;
 import org.openqa.selenium.Cookie;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
-import org.testng.annotations.BeforeTest;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 
 import commons.baseTest;
@@ -28,10 +29,10 @@ public class Cookie_Login extends baseTest { // Dùng kế thừa sẽ không c�
 	// Khai báo + Khởi tạo = Declare + Initial
 	String osName = System.getProperty("os.name");
   
-	@Parameters("browser")
-	@BeforeTest
-	public void beforeTest(String browserName) {
-		driver = getBrowserDriver(browserName);
+	@Parameters({"envName", "browser", "serverName","osName", "osVersion"})
+	@BeforeClass
+	public void beforeClass(@Optional("local") String envName, @Optional("chrome")String browserName, @Optional("live")String serverName, @Optional("Windows")String osName, @Optional("10")String osVersion) {
+		driver = getBrowserDriver(envName, browserName, serverName, osName, osVersion);
 		emailAddress = "afc" + getRandomNumber() + "@mail.vn";
 		
 		// Khởi tạo HomePageObject để dùng
