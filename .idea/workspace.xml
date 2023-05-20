@@ -5,19 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="dd9561dc-b635-4f14-9bb3-3dbdef4d65e4" name="Changes" comment="Done run on Browser stack, Sauce lab, lamda test">
-      <change afterPath="$PROJECT_DIR$/cores/factoryEnvironment/BrowserStackFactory.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cores/factoryEnvironment/LamdaTestFactory.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cores/factoryEnvironment/LocalFactory.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cores/factoryEnvironment/SauceLabFactory.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/testcases/com/techpanda/cloud/Level_28_TechPanda_All.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docker-compose-zalenium.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cores/commons/BrowserList.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/factoryEnvironment/BrowserList.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cores/commons/EnvironmentList.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/commons/EnvironmentList.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cores/commons/baseTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/commons/baseTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cores/factoryEnvironment/environmentList.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/runTechPandaBrowserStack.xml" beforeDir="false" afterPath="$PROJECT_DIR$/resources/runTechPandaBrowserStack.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/runTechPandaTestcases.xml" beforeDir="false" afterPath="$PROJECT_DIR$/resources/runTechPandaTestcases.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/testcases/com/techpanda/cloud/Level_28_TechPanda_LamdaTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/testcases/com/techpanda/cloud/Level_28_TechPanda_LamdaTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
