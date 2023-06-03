@@ -4,10 +4,27 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="dd9561dc-b635-4f14-9bb3-3dbdef4d65e4" name="Changes" comment="Done run on Browser stack, Sauce lab, lamda test">
-      <change afterPath="$PROJECT_DIR$/docker-compose-zalenium.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+    <list default="true" id="dd9561dc-b635-4f14-9bb3-3dbdef4d65e4" name="Changes" comment="Done refactor browser driver factory pattern">
+      <change afterPath="$PROJECT_DIR$/cores/browserFactory/BrowserFactory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cores/browserFactory/BrowserNotSupportedException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cores/browserFactory/ChromeDriverManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cores/browserFactory/EdgeDriverManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cores/browserFactory/FirefoxDriverManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cores/browserFactory/HeadlessChromeDriverManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cores/browserFactory/HeadlessFirefoxDriverManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cores/browserFactory/IEDriverManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/cores/browserFactory/SafariDriverManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/javaTester/Abstraction/IFlyable.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/javaTester/Abstraction/IRunable.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/javaTester/Abstraction/ISwimable.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/javaTester/Test/Bird.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/javaTester/Test/Fish.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cores/commons/baseTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/commons/baseTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cores/factoryEnvironment/BrowserList.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/browserFactory/BrowserList.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cores/factoryEnvironment/LocalFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/factoryEnvironment/LocalFactory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose-zalenium.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose-zalenium.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/runTechPandaTestcases.xml" beforeDir="false" afterPath="$PROJECT_DIR$/resources/runTechPandaTestcases.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -190,7 +207,14 @@
       <option name="project" value="LOCAL" />
       <updated>1682853329654</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="Done run on docker">
+      <created>1684585604154</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1684585604154</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -212,6 +236,8 @@
     <MESSAGE value="Update lib Owner" />
     <MESSAGE value="update workspace" />
     <MESSAGE value="Done run on Browser stack, Sauce lab, lamda test" />
-    <option name="LAST_COMMIT_MESSAGE" value="Done run on Browser stack, Sauce lab, lamda test" />
+    <MESSAGE value="Done run on docker" />
+    <MESSAGE value="Done refactor browser driver factory pattern" />
+    <option name="LAST_COMMIT_MESSAGE" value="Done refactor browser driver factory pattern" />
   </component>
 </project>

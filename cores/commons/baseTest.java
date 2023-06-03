@@ -7,6 +7,7 @@ import java.net.URL;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
+import browserFactory.BrowserList;
 import factoryEnvironment.*;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -23,7 +24,7 @@ import org.testng.annotations.BeforeSuite;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 
-public class baseTest {
+public abstract class baseTest {
 	private WebDriver driver;
 	protected final Log log;
 	String projectPath = GlobalConstants.PROJECT_PATH;

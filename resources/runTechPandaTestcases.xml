@@ -19,5 +19,12 @@
         </classes>
     </test>
 
+    <test name="Run on FIREFOX browser">
+        <parameter name="browser" value="edge"/>
+        <classes>
+            <class name="com.techpanda.cloud.Level_28_TechPanda_All"/>
+        </classes>
+    </test>
+
 
 </suite> 

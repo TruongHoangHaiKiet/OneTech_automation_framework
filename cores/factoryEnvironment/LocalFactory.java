@@ -1,9 +1,7 @@
 package factoryEnvironment;
 
-import io.github.bonigarcia.wdm.WebDriverManager;
+import browserFactory.*;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.firefox.FirefoxOptions;
 
 public class LocalFactory {
     private String browserName;
@@ -15,40 +13,31 @@ public class LocalFactory {
 
     public WebDriver createDriver() {
         BrowserList browserList = BrowserList.valueOf(browserName.toUpperCase());
-        switch (browserList) {
-            case FIREFOX:
-                driver = WebDriverManager.firefoxdriver().create();
-                break;
-            case FIREFOX_HEADLESS:
-                FirefoxOptions firefoxHeadOptions = new FirefoxOptions();
-                firefoxHeadOptions.addArguments("-headless");
-                firefoxHeadOptions.addArguments("window-size=1920x1080");
-                driver = WebDriverManager.firefoxdriver().capabilities(firefoxHeadOptions).create();
-                break;
+
+        switch (browserList){
             case CHROME:
-                // Lastest browser driver version - create() auto download and initiate driver of browser
-                driver = WebDriverManager.chromedriver().create();
-
-                // Specific Browser driver version = browser version
-//			WebDriverManager.chromedriver().driverVersion("101.0.4951.67").setup();
-
-                // Base on: Browser version
-//			WebDriverManager.chromedriver().browserVersion("101.0.4951.67").setup();
+                driver = new ChromeDriverManager().getBrowserDriver();
                 break;
-            case CHROME_HEADLESS:
-                ChromeOptions chromeHeadOptions = new ChromeOptions();
-                chromeHeadOptions.addArguments("--headless");
-                chromeHeadOptions.addArguments("window-size=1920x1080");
-                driver = WebDriverManager.chromedriver().capabilities(chromeHeadOptions).create();
+            case FIREFOX:
+                driver = new FirefoxDriverManager().getBrowserDriver();
                 break;
             case EDGE:
-                driver = WebDriverManager.edgedriver().create();
+                driver = new EdgeDriverManager().getBrowserDriver();
                 break;
             case IE:
-                driver = WebDriverManager.iedriver().arch32().create();
+                driver = new IEDriverManager().getBrowserDriver();
+                break;
+            case SAFARI:
+                driver = new SafariDriverManager().getBrowserDriver();
+                break;
+            case CHROME_HEADLESS:
+                driver = new HeadlessChromeDriverManager().getBrowserDriver();
+                break;
+            case FIREFOX_HEADLESS:
+                driver = new HeadlessFirefoxDriverManager().getBrowserDriver();
                 break;
             default:
-                throw new RuntimeException("Browser name is not found");
+                throw new BrowserNotSupportedException(browserName);
         }
         return driver;
     }
