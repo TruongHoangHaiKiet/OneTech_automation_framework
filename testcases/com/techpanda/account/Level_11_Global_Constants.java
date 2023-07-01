@@ -44,8 +44,8 @@ public class Level_11_Global_Constants extends baseTest { // Dùng kế thừa s
 	@Parameters({"envName", "browser", "serverName","osName", "osVersion"})
 	@BeforeClass
 	public void beforeClass(@Optional("local") String envName, @Optional("chrome")String browserName, @Optional("live")String serverName, @Optional("Windows")String osName, @Optional("10")String osVersion) {
-		this.userUrl = GlobalConstants.LIVE_USER_URL;
-		this.adminUrl = GlobalConstants.LIVE_ADMIN_URL;
+		this.userUrl = GlobalConstants.getGlobalInstance().getLiveUserUrl();
+		this.adminUrl = GlobalConstants.getGlobalInstance().getLiveAdminUrl();
 		
 		driver = getBrowserDriver(envName, browserName, serverName, osName, osVersion) ;
 		emailAddress = "afc" + getRandomNumber() + "@mail.vn";

@@ -38,7 +38,7 @@ public class SauceLabFactory {
         }
 
         try {
-            driver = new RemoteWebDriver(new URL(GlobalConstants.SAUCE_LAB_URL), capability);
+            driver = new RemoteWebDriver(new URL(GlobalConstants.getGlobalInstance().getSauceLabUrl()), capability);
         }catch (MalformedURLException e){
             e.printStackTrace();
         }

@@ -33,7 +33,7 @@ public class LamdaTestFactory {
         }
 
         try {
-            driver = new RemoteWebDriver(new URL(GlobalConstants.LAMDA_TEST_URL), capability);
+            driver = new RemoteWebDriver(new URL(GlobalConstants.getGlobalInstance().getLamdaTestUrl()), capability);
         }catch (MalformedURLException e){
             e.printStackTrace();
         }

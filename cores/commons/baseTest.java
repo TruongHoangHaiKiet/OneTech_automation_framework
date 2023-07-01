@@ -25,9 +25,9 @@ import org.testng.annotations.BeforeSuite;
 import io.github.bonigarcia.wdm.WebDriverManager;
 
 public abstract class baseTest {
-	private WebDriver driver;
+	private static ThreadLocal<WebDriver> driver = new ThreadLocal<WebDriver>();
 	protected final Log log;
-	String projectPath = GlobalConstants.PROJECT_PATH;
+	String projectPath = GlobalConstants.getGlobalInstance().getProjectPath();
 	
 	public baseTest() {
 		log = LogFactory.getLog(getClass());
@@ -37,46 +37,46 @@ public abstract class baseTest {
 	protected WebDriver getBrowserDriver(String envName, String browserName,String serverName, String osName, String osVersion) {
 		switch (envName.toLowerCase()){
 			case "local":
-				driver = new LocalFactory(browserName).createDriver();
+				driver.set(new LocalFactory(browserName).createDriver());
 				break;
 			case "grid":
-				driver = new LocalFactory(browserName).createDriver();
+				driver.set(new LocalFactory(browserName).createDriver());
 				break;
 			case "browserstack":
-				driver = new BrowserStackFactory(browserName, osName, osVersion).createDriver();
+				driver.set(new BrowserStackFactory(browserName, osName, osVersion).createDriver());
 				break;
 			case "saucelab":
-				driver = new SauceLabFactory(browserName, osName).createDriver();
+				driver.set(new SauceLabFactory(browserName, osName).createDriver());
 				break;
 			case "lamdatest":
-				driver = new LamdaTestFactory(browserName, osName).createDriver();
+				driver.set(new LamdaTestFactory(browserName, osName).createDriver());
 				break;
 			default:
-				driver = new LocalFactory(browserName).createDriver();
+				driver.set(new LocalFactory(browserName).createDriver());
 				break;
 		}
 		// Set thời gian chờ để tìm được element
-		driver.manage().timeouts().implicitlyWait(GlobalConstants.LONG_TIMEOUT, TimeUnit.SECONDS);
-		driver.manage().window().maximize();
-		driver.get(getUserAppURLByServerName(serverName));
-		return driver;
+		driver.get().manage().timeouts().implicitlyWait(GlobalConstants.getGlobalInstance().getLongTimeout(), TimeUnit.SECONDS);
+		driver.get().manage().window().maximize();
+		driver.get().get(getUserAppURLByServerName(serverName));
+		return driver.get();
 	}
 
 	protected WebDriver getBrowserDriverByRoleName(String browserName, String serverName, String roleName) {
 		BrowserList browserList = BrowserList.valueOf(browserName.toUpperCase());
 		switch (browserList) {
 			case FIREFOX:
-				driver = WebDriverManager.firefoxdriver().create();
+				driver.set(WebDriverManager.firefoxdriver().create());
 				break;
 			case FIREFOX_HEADLESS:
 				FirefoxOptions firefoxHeadOptions = new FirefoxOptions();
 				firefoxHeadOptions.addArguments("-headless");
 				firefoxHeadOptions.addArguments("window-size=1920x1080");
-				driver = WebDriverManager.firefoxdriver().capabilities(firefoxHeadOptions).create();
+				driver.set(WebDriverManager.firefoxdriver().capabilities(firefoxHeadOptions).create());
 				break;
 			case CHROME:
 				// Lastest browser driver version - create() auto download and initiate driver of browser
-				driver = WebDriverManager.chromedriver().create();
+				driver.set(WebDriverManager.chromedriver().create());
 
 				// Specific Browser driver version = browser version
 //			WebDriverManager.chromedriver().driverVersion("101.0.4951.67").setup();
@@ -88,23 +88,23 @@ public abstract class baseTest {
 				ChromeOptions chromeHeadOptions = new ChromeOptions();
 				chromeHeadOptions.addArguments("--headless");
 				chromeHeadOptions.addArguments("window-size=1920x1080");
-				driver = WebDriverManager.chromedriver().capabilities(chromeHeadOptions).create();
+				driver.set(WebDriverManager.chromedriver().capabilities(chromeHeadOptions).create());
 				break;
 			case EDGE:
-				driver = WebDriverManager.edgedriver().create();
+				driver.set(WebDriverManager.edgedriver().create());
 				break;
 			case IE:
-				driver = WebDriverManager.iedriver().arch32().create();
+				driver.set(WebDriverManager.iedriver().arch32().create());
 				break;
 			default:
 				throw new RuntimeException("Browser name is not found");
 		}
 		
 		// Set thời gian chờ để tìm được element
-		driver.manage().timeouts().implicitlyWait(GlobalConstants.LONG_TIMEOUT, TimeUnit.SECONDS);
-		driver.manage().window().maximize();
-		driver.get(getAppURLByRoleName(serverName, roleName));
-		return driver;
+		driver.get().manage().timeouts().implicitlyWait(GlobalConstants.getGlobalInstance().getLongTimeout(), TimeUnit.SECONDS);
+		driver.get().manage().window().maximize();
+		driver.get().get(getAppURLByRoleName(serverName, roleName));
+		return driver.get();
 	}
 
 	protected WebDriver getBrowserDriverCrossBrowser(String browserName, String osName) {
@@ -121,16 +121,16 @@ public abstract class baseTest {
 		}
 
 		try {
-			driver = new RemoteWebDriver(new URL(GlobalConstants.SAUCE_LAB_URL), capability);
+			driver.set(new RemoteWebDriver(new URL(GlobalConstants.getGlobalInstance().getSauceLabUrl()), capability));
 		}catch (MalformedURLException e){
 			e.printStackTrace();
 		}
 
 		// Set thời gian chờ để tìm được element
-		driver.manage().timeouts().implicitlyWait(GlobalConstants.LONG_TIMEOUT, TimeUnit.SECONDS);
-		driver.manage().window().maximize();
-		driver.get(GlobalConstants.LIVE_USER_URL);
-		return driver;
+		driver.get().manage().timeouts().implicitlyWait(GlobalConstants.getGlobalInstance().getLongTimeout(), TimeUnit.SECONDS);
+		driver.get().manage().window().maximize();
+		driver.get().get(GlobalConstants.getGlobalInstance().getLiveUserUrl());
+		return driver.get();
 	}
 
 	private String getAppURLByRoleName(String serverName, String roleName ){
@@ -145,13 +145,13 @@ public abstract class baseTest {
 		EnvironmentList serverList = EnvironmentList.valueOf(serverName.toUpperCase());
 		switch (serverList){
 			case DEV:
-				return GlobalConstants.DEV_USER_URL;
+				return GlobalConstants.getGlobalInstance().getDevUserUrl();
 			case TESTING:
-				return GlobalConstants.TESTING_USER_URL;
+				return GlobalConstants.getGlobalInstance().getTestingUserUrl();
 			case STAGING:
-				return GlobalConstants.STAGING_USER_URL;
+				return GlobalConstants.getGlobalInstance().getStagingUserUrl();
 			case LIVE:
-				return GlobalConstants.LIVE_USER_URL;
+				return GlobalConstants.getGlobalInstance().getLiveUserUrl();
 			default:
 				throw new RuntimeException("Server name is not found");
 		}
@@ -162,13 +162,13 @@ public abstract class baseTest {
 		System.out.println("Server name after converting: " +serverList);
 		switch (serverList){
 			case DEV:
-				return GlobalConstants.DEV_ADMIN_URL;
+				return GlobalConstants.getGlobalInstance().getDevAdminUrl();
 			case TESTING:
-				return GlobalConstants.TESTING_ADMIN_URL;
+				return GlobalConstants.getGlobalInstance().getTestingAdminUrl();
 			case STAGING:
-				return GlobalConstants.STAGING_ADMIN_URL;
+				return GlobalConstants.getGlobalInstance().getStagingAdminUrl();
 			case LIVE:
-				return GlobalConstants.LIVE_ADMIN_URL;
+				return GlobalConstants.getGlobalInstance().getLiveAdminUrl();
 			default:
 				throw new RuntimeException("Server name is not found");
 		}
@@ -227,7 +227,7 @@ public abstract class baseTest {
 	}
 	
 	public WebDriver getDriver() {
-		return this.driver;
+		return this.driver.get();
 	}
 	
 	@BeforeSuite
@@ -237,7 +237,7 @@ public abstract class baseTest {
 	
 	public void deleteAllFilesInReportNGScreenshotFolder() {
 		try {
-			File file = new File(GlobalConstants.REPORTNG_SCREENSHOT_PATH);
+			File file = new File(GlobalConstants.getGlobalInstance().getReportNGScreenShotPath());
 			File[] listOfFiles = file.listFiles();
 			for (int i = 0; i < listOfFiles.length; i++) {
 				if (listOfFiles[i].isFile()) {
@@ -251,7 +251,7 @@ public abstract class baseTest {
 
 	protected void showBrowserConsoleLogs() {
 		if (driver.toString().contains("chrome")||driver.toString().contains("edge")) {
-			LogEntries logs = driver.manage().logs().get("browser");
+			LogEntries logs = driver.get().manage().logs().get("browser");
 			List<LogEntry> logList = logs.getAll();
 			for (LogEntry logging: logList) {
 				if (logging.getLevel().toString().toLowerCase().contains("error")) {
@@ -265,10 +265,10 @@ public abstract class baseTest {
 		if (envName.equals("local") || envName.equals("grid")){
 			String cmd = null;
 			try {
-				String osName = GlobalConstants.OS_NAME;
+				String osName = GlobalConstants.getGlobalInstance().getOsName();
 				log.info("OS name = " + osName);
 
-				String driverInstanceName = driver.toString().toLowerCase();
+				String driverInstanceName = driver.get().toString().toLowerCase();
 				log.info("Driver instance name = " + driverInstanceName);
 
 				String browserDriverName = null;
@@ -294,8 +294,9 @@ public abstract class baseTest {
 				}
 
 				if (driver != null) {
-					driver.manage().deleteAllCookies();
-					driver.quit();
+					driver.get().manage().deleteAllCookies();
+					driver.get().quit();
+					driver.remove();
 				}
 			} catch (Exception e) {
 				log.info(e.getMessage());
@@ -310,7 +311,7 @@ public abstract class baseTest {
 				}
 			}
 		}else {
-			driver.quit();
+			driver.get().quit();
 		}
 	}
 }

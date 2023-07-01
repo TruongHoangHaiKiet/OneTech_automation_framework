@@ -173,8 +173,8 @@ public class basePage {
 	// 3 - Những step nào có dùng element lại >=2 lần trở lên -> Khai báo 1 biến local
 	// 4 - Verify true/ false
 	// Các hàm trả về kiểu boolean luôn có tiền tố là is (isDisplayed/ isEnabled/ isSelected/ isMultiple/...)
-	private long longTimeOut = GlobalConstants.LONG_TIMEOUT;
-	private long shortTimeOut = GlobalConstants.SHORT_TIMEOUT;
+	private long longTimeOut = GlobalConstants.getGlobalInstance().getLongTimeout();
+	private long shortTimeOut = GlobalConstants.getGlobalInstance().getShortTimeout();
 
 	public String castRestParameter(String locator, String... values) {
 		// String.format dùng để chèn dữ liệu bên ngoài vào %s của 1 rest parameter
@@ -563,7 +563,7 @@ public class basePage {
 	}
 	
 	public void uploadMultipleFiles (WebDriver driver, String... fileNames) {
-		String uploadFilePath = GlobalConstants.UPLOAD_PATH;
+		String uploadFilePath = GlobalConstants.getGlobalInstance().getUploadPath();
 		String fullFileName = "";
 		
 		for (String file : fileNames) {

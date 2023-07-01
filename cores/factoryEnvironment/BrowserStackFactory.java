@@ -38,7 +38,7 @@ public class BrowserStackFactory {
         }
 
         try {
-            driver = new RemoteWebDriver(new URL(GlobalConstants.BROWSER_STACK_URL), capability);
+            driver = new RemoteWebDriver(new URL(GlobalConstants.getGlobalInstance().getBrowserStackUrl()), capability);
         }catch (MalformedURLException e){
             e.printStackTrace();
         }

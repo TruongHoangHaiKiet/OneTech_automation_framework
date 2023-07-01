@@ -15,7 +15,7 @@ public class AccountDataJson {
 		try {
 			ObjectMapper mapper = new ObjectMapper();
 			mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
-			return mapper.readValue(new File(GlobalConstants.DATA_PATH + "Account.json"), AccountDataJson.class);
+			return mapper.readValue(new File(GlobalConstants.getGlobalInstance().getDataPath() + "Account.json"), AccountDataJson.class);
 		} catch (Exception e) {
 			e.printStackTrace();
 			return null;

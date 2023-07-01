@@ -15,7 +15,7 @@ public class ExtentManager {
 	static ExtentReports extent = ExtentManager.createExtentReports();
 	
 	public synchronized static ExtentReports createExtentReports() {
-		ExtentSparkReporter reporter = new ExtentSparkReporter(GlobalConstants.EXTENT_PATH + "/ExtentReportV5.html");
+		ExtentSparkReporter reporter = new ExtentSparkReporter(GlobalConstants.getGlobalInstance().getExtentPath() + "/ExtentReportV5.html");
 		reporter.config().setReportName("TechPanda HTML Report");
 		reporter.config().setDocumentTitle("TechPanda HTML Report");
 		reporter.config().setTimelineEnabled(true);
@@ -26,7 +26,7 @@ public class ExtentManager {
 		extentReports.setSystemInfo("Company", "Automation FC");
 		extentReports.setSystemInfo("Project", "TechPanda");
 		extentReports.setSystemInfo("Team", "Automation FC VN");
-		extentReports.setSystemInfo("JDK version", GlobalConstants.JAVA_VERSION);
+		extentReports.setSystemInfo("JDK version", GlobalConstants.getGlobalInstance().getJavaVersion());
 		return extentReports;
 		
 	}
