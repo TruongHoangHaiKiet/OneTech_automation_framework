@@ -4,8 +4,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.io.File;
-@Getter
 @Setter
+@Getter
 public class GlobalConstants {
 	private static GlobalConstants globalInstance;
 	private GlobalConstants(){
