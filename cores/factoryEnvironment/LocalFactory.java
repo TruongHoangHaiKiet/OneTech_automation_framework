@@ -2,6 +2,7 @@ package factoryEnvironment;
 
 import browserFactory.*;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
 
 public class LocalFactory {
     private String browserName;

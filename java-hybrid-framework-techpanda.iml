@@ -505,7 +505,7 @@
         <SOURCES />
       </library>
     </orderEntry>
-    <orderEntry type="module-library" exported="">
+    <orderEntry type="module-library">
       <library name="webdrivermanager-5.3.1.jar">
         <CLASSES>
           <root url="jar://$MODULE_DIR$/libWebDriverManager/webdrivermanager-5.3.1.jar!/" />
@@ -590,5 +590,6 @@
         <SOURCES />
       </library>
     </orderEntry>
+    <orderEntry type="library" exported="" name="webdrivermanager-5.5.0" level="project" />
   </component>
 </module>

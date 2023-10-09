@@ -4,9 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="dd9561dc-b635-4f14-9bb3-3dbdef4d65e4" name="Changes" comment="Done paralell testing and singleton pattern">
+    <list default="true" id="dd9561dc-b635-4f14-9bb3-3dbdef4d65e4" name="Changes" comment="update lombok library">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/cores/commons/GlobalConstants.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/commons/GlobalConstants.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/browserDrivers/chromedriver.exe" beforeDir="false" afterPath="$PROJECT_DIR$/browserDrivers/chromedriver.exe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cores/browserFactory/ChromeDriverManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/browserFactory/ChromeDriverManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cores/factoryEnvironment/LocalFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/cores/factoryEnvironment/LocalFactory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/java-hybrid-framework-techpanda.iml" beforeDir="false" afterPath="$PROJECT_DIR$/java-hybrid-framework-techpanda.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/resources/runTechPandaTestcases.xml" beforeDir="false" afterPath="$PROJECT_DIR$/resources/runTechPandaTestcases.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -50,8 +53,8 @@
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "last_opened_file_path": "D:/Fullstack Selenium Java/03-Java Hybrid Framework/java-hybrid-framework-techpanda/resources",
-    "project.structure.last.edited": "Libraries",
+    "last_opened_file_path": "D:/Fullstack Selenium Java/03-Java Hybrid Framework/java-hybrid-framework-techpanda/browserDrivers",
+    "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
     "settings.editor.selected.configurable": "reference.projectsettings.compiler.annotationProcessors"
@@ -59,6 +62,7 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Fullstack Selenium Java\03-Java Hybrid Framework\java-hybrid-framework-techpanda\browserDrivers" />
       <recent name="D:\Fullstack Selenium Java\03-Java Hybrid Framework\java-hybrid-framework-techpanda\resources" />
       <recent name="D:\Fullstack Selenium Java\03-Java Hybrid Framework\java-hybrid-framework-techpanda\libJDBC" />
       <recent name="D:\Fullstack Selenium Java\03-Java Hybrid Framework\java-hybrid-framework-techpanda\libOwner" />
