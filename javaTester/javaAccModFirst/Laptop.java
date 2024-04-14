@@ -1,6 +1,6 @@
 package javaAccModFirst;
 
-public class Laptop {
+public class Laptop{
 	public static void main(String args[]) {
 		Computer comp = new Computer();
 
@@ -10,6 +10,7 @@ public class Laptop {
 
 		// Property
 		comp.vgaSize = 12;
-		System.out.println(comp.vgaSize);
+		System.out.println(comp.vgaSize);	
 	}
+	
 }
