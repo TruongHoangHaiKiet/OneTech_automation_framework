@@ -15,7 +15,7 @@ public class Topic_14_Variable_Property {
 	// Static variable - Dùng trực tiếp và gán lại được 
 	public static String studentAddress = "Ho Chi Minh";
 	
-	// Final variable - Dùng trong phạm vi Class này (Cho tất cả instance/ object dùng)
+	// Private variable - Dùng trong phạm vi Class này (Cho tất cả instance/ object dùng)
 	private static String studentPhone = "0987654321";
 	
 	// Final variable - Không cho phép gán lại/ không override lại
