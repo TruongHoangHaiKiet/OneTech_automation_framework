@@ -1,6 +1,6 @@
 package Test;
 
-import Abstraction.IFlyable;
+import javaOOP.abstraction.IFlyable;
 
 public abstract class Bird implements IFlyable {
     private String color = "Red";

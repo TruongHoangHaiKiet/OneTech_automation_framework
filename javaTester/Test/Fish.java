@@ -1,6 +1,6 @@
 package Test;
 
-import Abstraction.ISwimable;
+import javaOOP.abstraction.ISwimable;
 
 public abstract class Fish implements ISwimable {
 
