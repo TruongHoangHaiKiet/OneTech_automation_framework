@@ -5,9 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="dd9561dc-b635-4f14-9bb3-3dbdef4d65e4" name="Changes" comment="Update basePage">
-      <change afterPath="$PROJECT_DIR$/javaTester/javaException/BrowserNotSupport.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/javaTester/javaException/HandleException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/javaTester/javaException/TryCatchException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/javaTester/javaCollection/Topic_01_Collection.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/javaTester/javaCollection/Topic_02_Array_List.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -59,6 +58,8 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.Topic_01_Collection.executor": "Run",
+    "Application.Topic_02_Array_List.executor": "Run",
     "Application.Topic_11_Students_Ex.executor": "Run",
     "Application.TryCatchException.executor": "Run",
     "Downloaded.Files.Path.Enabled": "false",
@@ -102,13 +103,26 @@
       <recent name="com.techpanda.account" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.TryCatchException">
-    <configuration name="Topic_11_Students_Ex" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="javaBasic.Topic_11_Students_Ex" />
+  <component name="RunManager" selected="Application.Topic_02_Array_List">
+    <configuration name="Topic_01_Collection" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="javaCollection.Topic_01_Collection" />
       <module name="java-hybrid-framework-techpanda" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="javaBasic.*" />
+          <option name="PATTERN" value="javaCollection.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Topic_02_Array_List" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="javaCollection.Topic_02_Array_List" />
+      <module name="java-hybrid-framework-techpanda" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="javaCollection.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
@@ -147,33 +161,6 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Topic_12_String_Ex" type="TestNG" temporary="true" nameIsGenerated="true">
-      <module name="java-hybrid-framework-techpanda" />
-      <shortenClasspath name="NONE" />
-      <useClassPathOnly />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="javaBasic.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="SUITE_NAME" value="" />
-      <option name="PACKAGE_NAME" value="javaBasic" />
-      <option name="MAIN_CLASS_NAME" value="javaBasic.Topic_12_String_Ex" />
-      <option name="GROUP_NAME" value="" />
-      <option name="TEST_OBJECT" value="CLASS" />
-      <option name="PARAMETERS" value="" />
-      <option name="OUTPUT_DIRECTORY" value="" />
-      <option name="TEST_SEARCH_SCOPE">
-        <value defaultName="moduleWithDependencies" />
-      </option>
-      <option name="PROPERTIES_FILE" value="" />
-      <properties />
-      <listeners />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="Topic_12_String_Ex.TC_04" type="TestNG" temporary="true" nameIsGenerated="true">
       <module name="java-hybrid-framework-techpanda" />
       <shortenClasspath name="NONE" />
@@ -203,19 +190,19 @@
       </method>
     </configuration>
     <list>
+      <item itemvalue="Application.Topic_02_Array_List" />
+      <item itemvalue="Application.Topic_01_Collection" />
       <item itemvalue="Application.TryCatchException" />
-      <item itemvalue="Application.Topic_11_Students_Ex" />
       <item itemvalue="TestNG.HandleException.TC_01" />
-      <item itemvalue="TestNG.Topic_12_String_Ex" />
       <item itemvalue="TestNG.Topic_12_String_Ex.TC_04" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.Topic_02_Array_List" />
+        <item itemvalue="Application.Topic_01_Collection" />
         <item itemvalue="Application.TryCatchException" />
         <item itemvalue="TestNG.HandleException.TC_01" />
         <item itemvalue="TestNG.Topic_12_String_Ex.TC_04" />
-        <item itemvalue="Application.Topic_11_Students_Ex" />
-        <item itemvalue="TestNG.Topic_12_String_Ex" />
       </list>
     </recent_temporary>
   </component>
