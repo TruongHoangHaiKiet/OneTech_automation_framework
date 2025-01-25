@@ -12,7 +12,7 @@ public class Topic_02_Array_List {
         pets.add(true);
 
         // Generic - Validate data type
-        ArrayList<Integer> Annimals = new ArrayList<>();
+        ArrayList<Integer> Annimals = new ArrayList<Integer>();
         Annimals.add(17);
 
         //Sub Type

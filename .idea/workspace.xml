@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="dd9561dc-b635-4f14-9bb3-3dbdef4d65e4" name="Changes" comment="Update basePage">
-      <change afterPath="$PROJECT_DIR$/javaTester/javaCollection/Topic_01_Collection.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/javaTester/javaCollection/Topic_02_Array_List.java" afterDir="false" />
+    <list default="true" id="dd9561dc-b635-4f14-9bb3-3dbdef4d65e4" name="Changes" comment="Done Array List collection">
+      <change afterPath="$PROJECT_DIR$/javaTester/javaCollection/Topic_03_Linked_List.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/javaTester/javaCollection/Topic_02_Array_List.java" beforeDir="false" afterPath="$PROJECT_DIR$/javaTester/javaCollection/Topic_02_Array_List.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -60,6 +60,7 @@
   "keyToString": {
     "Application.Topic_01_Collection.executor": "Run",
     "Application.Topic_02_Array_List.executor": "Run",
+    "Application.Topic_03_Linked_List.executor": "Run",
     "Application.Topic_11_Students_Ex.executor": "Run",
     "Application.TryCatchException.executor": "Run",
     "Downloaded.Files.Path.Enabled": "false",
@@ -103,7 +104,7 @@
       <recent name="com.techpanda.account" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.Topic_02_Array_List">
+  <component name="RunManager" selected="Application.Topic_03_Linked_List">
     <configuration name="Topic_01_Collection" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="javaCollection.Topic_01_Collection" />
       <module name="java-hybrid-framework-techpanda" />
@@ -119,6 +120,19 @@
     </configuration>
     <configuration name="Topic_02_Array_List" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="javaCollection.Topic_02_Array_List" />
+      <module name="java-hybrid-framework-techpanda" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="javaCollection.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Topic_03_Linked_List" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="javaCollection.Topic_03_Linked_List" />
       <module name="java-hybrid-framework-techpanda" />
       <extension name="coverage">
         <pattern>
@@ -161,48 +175,20 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Topic_12_String_Ex.TC_04" type="TestNG" temporary="true" nameIsGenerated="true">
-      <module name="java-hybrid-framework-techpanda" />
-      <shortenClasspath name="NONE" />
-      <useClassPathOnly />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="javaBasic.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="SUITE_NAME" value="" />
-      <option name="PACKAGE_NAME" value="javaBasic" />
-      <option name="MAIN_CLASS_NAME" value="javaBasic.Topic_12_String_Ex" />
-      <option name="METHOD_NAME" value="TC_04" />
-      <option name="GROUP_NAME" value="" />
-      <option name="TEST_OBJECT" value="METHOD" />
-      <option name="PARAMETERS" value="" />
-      <option name="OUTPUT_DIRECTORY" value="" />
-      <option name="TEST_SEARCH_SCOPE">
-        <value defaultName="moduleWithDependencies" />
-      </option>
-      <option name="PROPERTIES_FILE" value="" />
-      <properties />
-      <listeners />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <list>
+      <item itemvalue="Application.Topic_03_Linked_List" />
       <item itemvalue="Application.Topic_02_Array_List" />
       <item itemvalue="Application.Topic_01_Collection" />
       <item itemvalue="Application.TryCatchException" />
       <item itemvalue="TestNG.HandleException.TC_01" />
-      <item itemvalue="TestNG.Topic_12_String_Ex.TC_04" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.Topic_03_Linked_List" />
         <item itemvalue="Application.Topic_02_Array_List" />
         <item itemvalue="Application.Topic_01_Collection" />
         <item itemvalue="Application.TryCatchException" />
         <item itemvalue="TestNG.HandleException.TC_01" />
-        <item itemvalue="TestNG.Topic_12_String_Ex.TC_04" />
       </list>
     </recent_temporary>
   </component>
@@ -300,7 +286,15 @@
       <option name="project" value="LOCAL" />
       <updated>1725555980609</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="Done Array List collection">
+      <option name="closed" value="true" />
+      <created>1737733707477</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1737733707477</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -327,7 +321,8 @@
     <MESSAGE value="Done paralell testing and singleton pattern" />
     <MESSAGE value="resolve chrome issue deprecated" />
     <MESSAGE value="Update basePage" />
-    <option name="LAST_COMMIT_MESSAGE" value="Update basePage" />
+    <MESSAGE value="Done Array List collection" />
+    <option name="LAST_COMMIT_MESSAGE" value="Done Array List collection" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
