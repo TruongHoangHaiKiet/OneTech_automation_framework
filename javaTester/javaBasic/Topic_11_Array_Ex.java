@@ -52,7 +52,7 @@ public class Topic_11_Array_Ex {
 		}
 	}
 	
-	@Test
+//	@Test
 	public void  TC_06_Sum_Average_Number() {
 		int arr[] = {3, 5, 7, 30, 10, 5, 8, 23, 0, -5};
 		int sum = 0, ave = 0;

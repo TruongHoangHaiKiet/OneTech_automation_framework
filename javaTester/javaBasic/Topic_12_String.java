@@ -17,8 +17,8 @@ public class Topic_12_String {
 
 		System.out.println("Độ dài = " + schoolName.length());
 		System.out.println("Lấy ra 1 ký tự = " + schoolName.charAt(8));
-		System.out.println("Nối 2 chuỗi = " + schoolName.concat(schoolAddress));
-		System.out.println("Nối 2 chuỗi = " + schoolName + schoolAddress);
+		System.out.println("Nối 2 chuỗi = " + schoolName.concat(" " + schoolAddress));
+		System.out.println("Nối 2 chuỗi = " + schoolName + " " + schoolAddress);
 		
 		System.out.println("Kiểm tra 2 chuỗi bằng nhau tuyệt đối = " + schoolName.equals(courseName));
 		System.out.println("Kiểm tra 2 chuỗi bằng nhau tuyệt đối = " + schoolName.equals("Automation Testing"));
