@@ -88,7 +88,7 @@ public class Topic_12_String {
 		String helloWorld = "  \n  \t  	Hello World!		";
 		System.out.println(helloWorld.trim());
 		
-		helloWorld = "";
+		helloWorld = " ";
 		System.out.println("Empty= " + helloWorld.isEmpty());
 		System.out.println("Blank= " + helloWorld.isBlank());
 		
