@@ -49,7 +49,8 @@ public class Topic_12_String_Ex {
 		System.out.println("Sum of numbercase = " + countNumber);
 		
 	}
-	
+
+//	@Test
 	public void TC_03() {
 		Scanner sc = new Scanner(System.in);
 		String str_input = sc.nextLine();
