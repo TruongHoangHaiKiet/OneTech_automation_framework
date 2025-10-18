@@ -11,6 +11,7 @@ public class Topic_14_Testing{
 		
 		System.out.println(Topic_14_Variable_Property.studentAddress);
 		Topic_14_Variable_Property.studentAddress = "Ha Noi";
+		System.out.println(Topic_14_Variable_Property.studentAddress);
 		
 		Topic_14_Method.showCarColor();
 	}

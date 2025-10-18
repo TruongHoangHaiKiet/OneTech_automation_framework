@@ -24,4 +24,8 @@ public class Dog extends Animal implements Flyable{
 		System.out.println("Flying...");
 	}
 
+	public static void main(String[] args) {
+		Dog dog = new Dog();
+		dog.eat();
+	}
 }
