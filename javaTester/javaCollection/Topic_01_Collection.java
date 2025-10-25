@@ -27,7 +27,7 @@ public class Topic_01_Collection {
         System.out.println("---------------------------");
         Iterator<String> itr = collection.iterator();
         while (itr.hasNext()){
-            System.out.println((String)itr.next());
+            System.out.println(itr.next());
         }
     }
 }

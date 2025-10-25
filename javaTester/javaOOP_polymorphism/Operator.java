@@ -17,7 +17,7 @@ public class Operator {
 	public static void main(String[] args) {
 		Operator op = new Operator();
 		
-		// Trình biên dịch nó sẽ chọn phương thức nào
+		// Trình biên dịch nó sẽ chọn phương thức nào tương ứng với kiểu dữ liệu truyền vào
 		op.sum(5,10);
 		op.sum(500l,1000l);
 		op.sum(5.01d,10.02d);
