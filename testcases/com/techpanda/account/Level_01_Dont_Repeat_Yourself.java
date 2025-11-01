@@ -20,6 +20,8 @@ public class Level_01_Dont_Repeat_Yourself {
   
 	@BeforeClass
 	public void beforeClass() {
+		System.out.println("Project Path - " + projectPath);
+		System.out.println("osName - " + osName);
 		if (osName.startsWith("Windows")) {
 			System.setProperty("webdriver.gecko.driver", projectPath + "\\browserDrivers\\geckodriver.exe");
 		} else if (osName.startsWith("Mac")) {

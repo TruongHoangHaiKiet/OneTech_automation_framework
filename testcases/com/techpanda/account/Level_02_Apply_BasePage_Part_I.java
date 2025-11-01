@@ -1,9 +1,7 @@
 package com.techpanda.account;
 
 import org.testng.annotations.Test;
-
 import commons.basePage;
-
 import org.testng.annotations.BeforeClass;
 
 import java.util.Random;
@@ -42,6 +40,7 @@ public class Level_02_Apply_BasePage_Part_I {
 		driver.manage().timeouts().implicitlyWait(20, TimeUnit.SECONDS);
 		driver.manage().window().maximize();
 		driver.get("https://demo.nopcommerce.com/");
+		Basepage.sleepInSecond(10);
 		emailAddress = "afc" + generateFakeNumber() + "@mail.vn";
 	  }
 	
@@ -82,7 +81,7 @@ public class Level_02_Apply_BasePage_Part_I {
 		Basepage.sendkeyToElement(driver, "//input[@id='Email']", emailAddress);
 		Basepage.sendkeyToElement(driver, "//input[@id='Password']", "123456");
 		Basepage.sendkeyToElement(driver, "//input[@id='ConfirmPassword']", "123456");
-		
+
 		Basepage.clickToElement(driver, "//button[@id='register-button']");
 		Assert.assertEquals(Basepage.getElementText(driver, "//div[@class='result']"), "Your registration completed" );
 		Basepage.clickToElement(driver, "//a[@class='ico-logout']");
@@ -112,9 +111,9 @@ public class Level_02_Apply_BasePage_Part_I {
 		Basepage.sendkeyToElement(driver, "//input[@id='Email']", emailAddress);
 		Basepage.sendkeyToElement(driver, "//input[@id='Password']", "123");
 		Basepage.sendkeyToElement(driver, "//input[@id='ConfirmPassword']", "123");
-		
+
 		Basepage.clickToElement(driver, "//button[@id='register-button']");
-		
+
 		Assert.assertEquals(Basepage.getElementText(driver, "//span[@id='Password-error']"), "Password must meet the following rules:\nmust have at least 6 characters");
 
 	}
