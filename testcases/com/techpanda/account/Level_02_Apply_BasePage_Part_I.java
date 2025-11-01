@@ -40,7 +40,6 @@ public class Level_02_Apply_BasePage_Part_I {
 		driver.manage().timeouts().implicitlyWait(20, TimeUnit.SECONDS);
 		driver.manage().window().maximize();
 		driver.get("https://demo.nopcommerce.com/");
-		Basepage.sleepInSecond(10);
 		emailAddress = "afc" + generateFakeNumber() + "@mail.vn";
 	  }
 	
